@@ -22,15 +22,15 @@ public class HeavyDragItem : NetworkBehaviour, IInteractable
     [SerializeField] private Material defaultMaterial;
     [SerializeField] private Material interactMaterial;
 
+    [Header("Objective")]
+    [SerializeField] private bool isObjectiveTreasure = false;
+
+    public bool IsObjectiveTreasure => isObjectiveTreasure;
+
     private MeshRenderer mr;
     private Rigidbody2D rb;
 
-    private NetworkVariable<ulong> holderClientId =
-        new NetworkVariable<ulong>(
-            NoHolder,
-            NetworkVariableReadPermission.Everyone,
-            NetworkVariableWritePermission.Server
-        );
+    private NetworkVariable<ulong> holderClientId = new NetworkVariable<ulong>(NoHolder, NetworkVariableReadPermission.Everyone,NetworkVariableWritePermission.Server);
 
     public bool CanInteract
     {
@@ -39,10 +39,12 @@ public class HeavyDragItem : NetworkBehaviour, IInteractable
             if (!IsSpawned)
                 return false;
 
+            if (GameManager.Instance == null || !GameManager.Instance.IsPlaying)
+                return false;
+
             ulong localId = NetworkManager.Singleton.LocalClientId;
 
-            return holderClientId.Value == NoHolder ||
-                   holderClientId.Value == localId;
+            return holderClientId.Value == NoHolder || holderClientId.Value == localId;
         }
     }
 
@@ -50,8 +52,7 @@ public class HeavyDragItem : NetworkBehaviour, IInteractable
     {
         get
         {
-            return IsSpawned &&
-                   holderClientId.Value == NoHolder;
+            return IsSpawned && GameManager.Instance != null && GameManager.Instance.IsPlaying && holderClientId.Value == NoHolder;
         }
     }
 
@@ -70,11 +71,17 @@ public class HeavyDragItem : NetworkBehaviour, IInteractable
 
     private void OnHolderChanged(ulong previous, ulong current)
     {
+        if (!IsClient)
+            return;
+
         ulong localId = NetworkManager.Singleton.LocalClientId;
 
-        PlayerMovement movement = NetworkManager.Singleton
-            .LocalClient.PlayerObject
-            .GetComponent<PlayerMovement>();
+        NetworkObject player = NetworkManager.Singleton.LocalClient?.PlayerObject;
+
+        if (player == null)
+            return;
+
+        PlayerMovement movement = player.GetComponent<PlayerMovement>();
 
         if (movement == null)
             return;
@@ -116,15 +123,14 @@ public class HeavyDragItem : NetworkBehaviour, IInteractable
     }
 
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
-    private void RequestToggleRpc(
-        bool wantsToGrab,
-        RpcParams rpcParams = default)
+    private void RequestToggleRpc(bool wantsToGrab, RpcParams rpcParams = default)
     {
+        if (GameManager.Instance == null || !GameManager.Instance.IsPlaying)
+            return;
+
         ulong senderId = rpcParams.Receive.SenderClientId;
 
-        if (!NetworkManager.Singleton.ConnectedClients.TryGetValue(
-                senderId, out NetworkClient client))
-            return;
+        if (!NetworkManager.Singleton.ConnectedClients.TryGetValue(senderId, out NetworkClient client)) return;
 
         if (client.PlayerObject == null)
             return;
@@ -134,10 +140,7 @@ public class HeavyDragItem : NetworkBehaviour, IInteractable
             if (holderClientId.Value != NoHolder)
                 return;
 
-            float distance = Vector2.Distance(
-                transform.position,
-                client.PlayerObject.transform.position
-            );
+            float distance = Vector2.Distance(transform.position, client.PlayerObject.transform.position);
 
             if (distance > interactionDistance)
                 return;
@@ -157,25 +160,38 @@ public class HeavyDragItem : NetworkBehaviour, IInteractable
 
     private void FixedUpdate()
     {
-        if (!IsServer || holderClientId.Value == NoHolder)
+        if (!IsSpawned || !IsServer)
             return;
 
-        if (!NetworkManager.Singleton.ConnectedClients.TryGetValue(
-                holderClientId.Value, out NetworkClient client))
+        if (GameManager.Instance == null)
+            return;
+
+        if (!GameManager.Instance.IsPlaying)
+        {
+            if (GameManager.Instance.State == MatchState.Victory || GameManager.Instance.State == MatchState.Defeat)
+            {
+                holderClientId.Value = NoHolder;
+
+                rb.gravityScale = 0f;
+                rb.linearVelocity = Vector2.zero;
+                rb.angularVelocity = 0f;
+            }
+
+            return;
+        }
+
+        if (holderClientId.Value == NoHolder)
+            return;
+
+        if (!NetworkManager.Singleton.ConnectedClients.TryGetValue(holderClientId.Value, out NetworkClient client))
             return;
 
         if (client.PlayerObject == null)
             return;
 
-        Vector2 targetPosition =
-            (Vector2)client.PlayerObject.transform.position +
-            Vector2.up * offsetY;
+        Vector2 targetPosition = (Vector2)client.PlayerObject.transform.position + Vector2.up * offsetY;
 
-        Vector2 newPosition = Vector2.Lerp(
-            rb.position,
-            targetPosition,
-            speed * Time.fixedDeltaTime
-        );
+        Vector2 newPosition = Vector2.Lerp(rb.position, targetPosition, speed * Time.fixedDeltaTime);
 
         rb.MovePosition(newPosition);
     }

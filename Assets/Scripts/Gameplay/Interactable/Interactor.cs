@@ -20,10 +20,9 @@ public class Interactor : NetworkBehaviour
 
     private void Update()
     {
-        if (!IsOwner || interactInput == null)
+        if (!IsSpawned || !IsOwner)
             return;
 
-        // Update highlighting when network availability changes.
         if (currentInteractable != null)
         {
             bool shouldHighlight = currentInteractable.CanHighlight;
@@ -39,13 +38,25 @@ public class Interactor : NetworkBehaviour
             }
         }
 
-        // Handle interaction.
-        if (interactInput.WasPressedThisFrame() &&
-            currentInteractable != null &&
-            currentInteractable.CanInteract)
+        if (interactInput != null &&
+            interactInput.WasPressedThisFrame())
         {
-            currentInteractable.Interact();
+            TryInteract();
         }
+    }
+
+    public void TryInteract()
+    {
+        if (!IsSpawned || !IsOwner)
+            return;
+
+        if (currentInteractable == null)
+            return;
+
+        if (!currentInteractable.CanInteract)
+            return;
+
+        currentInteractable.Interact();
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

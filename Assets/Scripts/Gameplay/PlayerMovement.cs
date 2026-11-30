@@ -27,9 +27,11 @@ public class PlayerMovement : NetworkBehaviour
 
     private Rigidbody2D rb;
     private Vector2 moveInput;
+    private Vector2 keyboardInput;
+
+    private bool keyboardSprinting;
     private float currentSpeed;
     private bool isDragging = false;
-    private bool matchStarted = false;
 
     private void Awake()
     {
@@ -70,29 +72,27 @@ public class PlayerMovement : NetworkBehaviour
         }
     }
 
-    public void EnableMovement()
-    {
-        if (!IsServer)
-            return;
-
-        canMove.Value = true;
-    }
-
     private void FixedUpdate()
     {
-        if (!IsOwner)
+        if (!IsSpawned || !IsOwner)
             return;
 
         if (!canMove.Value)
         {
             rb.gravityScale = 0f;
+            rb.linearVelocity = Vector2.zero;
+            rb.angularVelocity = 0f;
+
             return;
         }
+
+        ReadMovementInput();
 
         rb.gravityScale = gravity;
 
         rb.MovePosition(
-            rb.position + moveInput.normalized * currentSpeed * Time.fixedDeltaTime
+            rb.position +
+            moveInput * currentSpeed * Time.fixedDeltaTime
         );
 
         Rotate();
@@ -145,6 +145,8 @@ public class PlayerMovement : NetworkBehaviour
         transform.position = position;
 
         moveInput = Vector2.zero;
+        keyboardInput = Vector2.zero;
+        keyboardSprinting = false;
 
         if (IsServer)
         {
@@ -202,34 +204,34 @@ public class PlayerMovement : NetworkBehaviour
 
     private void OnMovePerformed(InputAction.CallbackContext ctx)
     {
-        if (!IsOwner) return;
+        if (!IsOwner)
+            return;
 
-        moveInput = ctx.ReadValue<Vector2>();
-        rb.gravityScale = 0;
+        keyboardInput = ctx.ReadValue<Vector2>();
     }
 
     private void OnMoveCancelled(InputAction.CallbackContext ctx)
     {
-        if (!IsOwner) return;
+        if (!IsOwner)
+            return;
 
-        moveInput = Vector2.zero;
-        rb.gravityScale = gravity;
+        keyboardInput = Vector2.zero;
     }
 
     private void Sprint(InputAction.CallbackContext ctx)
     {
-        if (!IsOwner || !canMove.Value) return;
+        if (!IsOwner)
+            return;
 
-        if (!isDragging)
-            currentSpeed = swimFastSpeed;
+        keyboardSprinting = true;
     }
 
     private void SprintStop(InputAction.CallbackContext ctx)
     {
-        if (!IsOwner) return;
+        if (!IsOwner)
+            return;
 
-        if (!isDragging)
-            currentSpeed = swimSpeed;
+        keyboardSprinting = false;
     }
 
     private void Rotate()
@@ -245,9 +247,60 @@ public class PlayerMovement : NetworkBehaviour
 
     public void DraggedObject(bool check)
     {
-        if (!IsOwner) return;
+        if (!IsOwner)
+            return;
 
         isDragging = check;
-        currentSpeed = isDragging ? swimPenalty : swimSpeed;
+    }
+    public void EnableMovement()
+    {
+        if (!IsServer)
+            return;
+
+        canMove.Value = true;
+    }
+
+    public void DisableMovement()
+    {
+        if (!IsServer || !IsSpawned)
+            return;
+
+        canMove.Value = false;
+    }
+
+    private void ReadMovementInput()
+    {
+        Vector2 mobileInput = Vector2.zero;
+        bool mobileSprinting = false;
+
+        if (MobileControls.Instance != null)
+        {
+            mobileInput = MobileControls.Instance.MoveDirection;
+            mobileSprinting = MobileControls.Instance.IsSprinting;
+        }
+
+        if (mobileInput.sqrMagnitude > 0.01f)
+        {
+            moveInput = mobileInput;
+        }
+        else
+        {
+            moveInput = keyboardInput;
+        }
+
+        moveInput = Vector2.ClampMagnitude(moveInput, 1f);
+
+        if (isDragging)
+        {
+            currentSpeed = swimPenalty;
+        }
+        else if (keyboardSprinting || mobileSprinting)
+        {
+            currentSpeed = swimFastSpeed;
+        }
+        else
+        {
+            currentSpeed = swimSpeed;
+        }
     }
 }

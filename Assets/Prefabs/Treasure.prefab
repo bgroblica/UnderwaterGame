@@ -253,6 +253,7 @@ MonoBehaviour:
   interactionDistance: 3
   defaultMaterial: {fileID: 2100000, guid: f7b0de1f9cbb4a54e8f504d8edab0de0, type: 2}
   interactMaterial: {fileID: 2100000, guid: 62637b7496ee77b4cbdda26dfc8cf11f, type: 2}
+  isObjectiveTreasure: 1
 --- !u!114 &4142854432901636957
 MonoBehaviour:
   m_ObjectHideFlags: 0

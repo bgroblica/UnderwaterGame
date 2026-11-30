@@ -204,6 +204,17 @@ public class PlayerSpawner : NetworkBehaviour
                 movement.EnableMovement();
         }
 
+        GameManager.Instance.StartMatch();
+
+        if (Timer.Instance != null)
+        {
+            Timer.Instance.StartTimer();
+        }
+        else
+        {
+            Debug.LogError("TimerManager not found!");
+        }
+
         ShowGoRpc();
     }
 }
