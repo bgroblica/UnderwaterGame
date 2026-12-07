@@ -87,11 +87,16 @@ public class GameManager : NetworkBehaviour
         }
     }
 
-    private void OnMatchStateChanged(MatchState previous,MatchState current)
+    private void OnMatchStateChanged(MatchState previous, MatchState current)
     {
         Debug.Log($"Match state: {previous} -> {current}");
 
         UpdateMatchUI(current);
+
+        if (MobileControls.Instance != null)
+        {
+            MobileControls.Instance.UpdateUseItemButton();
+        }
     }
 
     private void UpdateMatchUI(MatchState state)

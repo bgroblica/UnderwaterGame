@@ -1,8 +1,9 @@
 
 using System;
+using System.Collections.Generic;
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using Unity.Netcode;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class PlayerMovement : NetworkBehaviour
@@ -24,6 +25,10 @@ public class PlayerMovement : NetworkBehaviour
     private NetworkVariable<bool> hasAppliedSpawn = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
     private NetworkVariable<bool> canMove = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+
+    private HashSet<Collider2D> activeKelp = new HashSet<Collider2D>();
+
+    private float kelpMultiplier = 1f;
 
     private Rigidbody2D rb;
     private Vector2 moveInput;
@@ -148,6 +153,9 @@ public class PlayerMovement : NetworkBehaviour
         keyboardInput = Vector2.zero;
         keyboardSprinting = false;
 
+        activeKelp.Clear();
+        kelpMultiplier = 1f;
+
         if (IsServer)
         {
             hasAppliedSpawn.Value = true;
@@ -156,7 +164,6 @@ public class PlayerMovement : NetworkBehaviour
         {
             ConfirmSpawnServerRpc();
         }
-        Debug.Log($"ApplySpawnPosition: Owner={OwnerClientId}, " + $"IsOwner={IsOwner}, Position={initialSpawnPosition.Value}");
     }
 
     [ServerRpc]
@@ -164,32 +171,14 @@ public class PlayerMovement : NetworkBehaviour
     {
         ulong senderId = rpcParams.Receive.SenderClientId;
 
-        Debug.Log(
-            $"Spawn confirmation received from sender {senderId}. " +
-            $"Player OwnerClientId: {OwnerClientId}"
-        );
-
         if (senderId != OwnerClientId)
-        {
-            Debug.LogError("Spawn confirmation sender doesn't match owner!");
             return;
-        }
 
         hasAppliedSpawn.Value = true;
-
-        Debug.Log(
-            $"SERVER: hasAppliedSpawn for client {OwnerClientId} = " +
-            $"{hasAppliedSpawn.Value}"
-        );
-        Debug.Log($"Spawn confirmed: Owner={OwnerClientId}, " + $"Sender={rpcParams.Receive.SenderClientId}");
     }
 
     public bool HasAppliedSpawn()
     {
-        Debug.Log(
-            $"Checking spawn confirmation for client {OwnerClientId}: " +
-            $"{hasAppliedSpawn.Value}"
-        );
 
         return hasAppliedSpawn.Value;
     }
@@ -268,6 +257,53 @@ public class PlayerMovement : NetworkBehaviour
         canMove.Value = false;
     }
 
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (!IsSpawned || !IsOwner)
+            return;
+
+        if (collision.GetComponent<Kelp>() == null)
+            return;
+
+        activeKelp.Add(collision);
+    }
+
+    private void OnTriggerStay2D(Collider2D collision)
+    {
+        if (!IsSpawned || !IsOwner)
+            return;
+
+        if (collision.GetComponent<Kelp>() == null)
+            return;
+
+        activeKelp.Add(collision);
+    }
+
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (!IsSpawned || !IsOwner)
+            return;
+
+        activeKelp.Remove(collision);
+    }
+
+    private void UpdateKelpMultiplier()
+    {
+        kelpMultiplier = 1f;
+
+        activeKelp.RemoveWhere(collider => collider == null || !collider.isActiveAndEnabled);
+
+        foreach (Collider2D collider in activeKelp)
+        {
+            Kelp kelp = collider.GetComponent<Kelp>();
+
+            if (kelp == null || !kelp.isActiveAndEnabled)
+                continue;
+
+            kelpMultiplier = Mathf.Min(kelpMultiplier, kelp.SpeedMultiplier);
+        }
+    }
+
     private void ReadMovementInput()
     {
         Vector2 mobileInput = Vector2.zero;
@@ -280,27 +316,21 @@ public class PlayerMovement : NetworkBehaviour
         }
 
         if (mobileInput.sqrMagnitude > 0.01f)
-        {
             moveInput = mobileInput;
-        }
         else
-        {
             moveInput = keyboardInput;
-        }
 
         moveInput = Vector2.ClampMagnitude(moveInput, 1f);
 
         if (isDragging)
-        {
             currentSpeed = swimPenalty;
-        }
         else if (keyboardSprinting || mobileSprinting)
-        {
             currentSpeed = swimFastSpeed;
-        }
         else
-        {
             currentSpeed = swimSpeed;
-        }
+
+        UpdateKelpMultiplier();
+
+        currentSpeed *= kelpMultiplier;
     }
 }

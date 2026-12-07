@@ -135,6 +135,11 @@ public class HeavyDragItem : NetworkBehaviour, IInteractable
         if (client.PlayerObject == null)
             return;
 
+        PlayerEquipment equipment = client.PlayerObject.GetComponent<PlayerEquipment>();
+
+        if (equipment == null)
+            return;
+
         if (wantsToGrab)
         {
             if (holderClientId.Value != NoHolder)
@@ -143,6 +148,9 @@ public class HeavyDragItem : NetworkBehaviour, IInteractable
             float distance = Vector2.Distance(transform.position, client.PlayerObject.transform.position);
 
             if (distance > interactionDistance)
+                return;
+
+            if (!equipment.TryBeginHeavyDrag())
                 return;
 
             holderClientId.Value = senderId;
@@ -155,6 +163,8 @@ public class HeavyDragItem : NetworkBehaviour, IInteractable
 
             holderClientId.Value = NoHolder;
             rb.gravityScale = gravity;
+
+            equipment.EndHeavyDrag();
         }
     }
 
@@ -170,6 +180,21 @@ public class HeavyDragItem : NetworkBehaviour, IInteractable
         {
             if (GameManager.Instance.State == MatchState.Victory || GameManager.Instance.State == MatchState.Defeat)
             {
+                if (holderClientId.Value != NoHolder)
+                {
+                    if (NetworkManager.ConnectedClients.TryGetValue(
+                            holderClientId.Value, out NetworkClient holder))
+                    {
+                        if (holder.PlayerObject != null)
+                        {
+                            PlayerEquipment equipment = holder.PlayerObject.GetComponent<PlayerEquipment>();
+
+                            if (equipment != null)
+                                equipment.EndHeavyDrag();
+                        }
+                    }
+                }
+
                 holderClientId.Value = NoHolder;
 
                 rb.gravityScale = 0f;

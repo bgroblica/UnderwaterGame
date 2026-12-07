@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Unity.Netcode;
@@ -10,16 +9,31 @@ public class Interactor : NetworkBehaviour
     private IInteractable currentInteractable;
     private bool isHighlighted;
 
+    private PlayerEquipment equipment;
+
+    private bool HasValidInteractable()
+    {
+        return currentInteractable != null && currentInteractable is UnityEngine.Object obj && obj != null;
+    }
+
     private void Start()
     {
         if (!IsOwner)
             return;
 
         interactInput = InputSystem.actions.FindAction("Interact");
+
+        equipment = GetComponent<PlayerEquipment>();
     }
 
     private void Update()
     {
+        if (!HasValidInteractable())
+        {
+            currentInteractable = null;
+            isHighlighted = false;
+        }
+
         if (!IsSpawned || !IsOwner)
             return;
 
@@ -50,13 +64,20 @@ public class Interactor : NetworkBehaviour
         if (!IsSpawned || !IsOwner)
             return;
 
-        if (currentInteractable == null)
+        if (GameManager.Instance == null || !GameManager.Instance.IsPlaying)
             return;
 
-        if (!currentInteractable.CanInteract)
-            return;
+        if (HasValidInteractable() && currentInteractable.CanInteract)
+        {
+            currentInteractable.Interact();
 
-        currentInteractable.Interact();
+            return;
+        }
+
+        if (equipment != null && equipment.HasItem && !equipment.IsDraggingHeavy)
+        {
+            equipment.DropItem();
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
@@ -64,10 +85,9 @@ public class Interactor : NetworkBehaviour
         if (!IsOwner)
             return;
 
-        IInteractable interactable =
-            collision.GetComponent<IInteractable>();
+        IInteractable interactable = collision.GetComponent<IInteractable>();
 
-        if (interactable == null || currentInteractable != null)
+        if (interactable == null || HasValidInteractable())
             return;
 
         currentInteractable = interactable;
@@ -99,7 +119,7 @@ public class Interactor : NetworkBehaviour
 
     private void OnDisable()
     {
-        if (isHighlighted && currentInteractable != null)
+        if (isHighlighted && HasValidInteractable())
             currentInteractable.OnExit();
 
         currentInteractable = null;

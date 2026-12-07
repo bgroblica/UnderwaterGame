@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa2728a4c7084644886e5ff3996048ce, type: 3}
+  m_Name: Flashlight
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  itemId: 2
+  itemName: Flashlight
+  description: Used to light the way
+  icon: {fileID: 1147603651482882142, guid: 84bc3a8302f7e9d47bcd96bc5add1066, type: 3}
+  worldPrefab: {fileID: 2581918738956258170, guid: be0853f4754d0c44e994f8e810c37ab9, type: 3}
+  equippedSprite: {fileID: 1147603651482882142, guid: 84bc3a8302f7e9d47bcd96bc5add1066, type: 3}
+  isUsable: 1
+  useCooldown: 0.5
