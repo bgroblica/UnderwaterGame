@@ -32,11 +32,49 @@ public class PlayerSpawner : NetworkBehaviour
         NetworkManager.SceneManager.OnLoadEventCompleted -= OnLoadEventCompleted;
     }
 
-    private void OnLoadEventCompleted(
-        string sceneName,
-        LoadSceneMode loadSceneMode,
-        List<ulong> clientsCompleted,
-        List<ulong> clientsTimedOut)
+    private void Update()
+    {
+        if (!IsSpawned || !IsServer || matchStarted || fadeStarted)
+            return;
+
+        AssignSpawnPositions();
+
+        var clients = NetworkManager.ConnectedClientsList;
+
+        if (SessionManager.CurrentSession == null)
+            return;
+
+        int expectedPlayers = SessionManager.CurrentSession.Players.Count;
+
+        if (expectedPlayers == 0 || clients.Count != expectedPlayers)
+            return;
+
+        if (assignedPlayers.Count != clients.Count)
+            return;
+
+        foreach (var client in clients)
+        {
+            if (client.PlayerObject == null)
+                return;
+
+            PlayerMovement movement =
+                client.PlayerObject.GetComponent<PlayerMovement>();
+
+            if (movement == null)
+                return;
+
+            if (!movement.HasAppliedSpawn())
+                return;
+        }
+
+        fadeStarted = true;
+
+        Debug.Log("All players spawned! Starting loading screen fade.");
+
+        StartFadeRpc();
+    }
+
+    private void OnLoadEventCompleted(string sceneName, LoadSceneMode loadSceneMode, List<ulong> clientsCompleted, List<ulong> clientsTimedOut)
     {
         if (sceneName != gameObject.scene.name)
             return;
@@ -79,8 +117,7 @@ public class PlayerSpawner : NetworkBehaviour
                 return;
             }
 
-            PlayerMovement movement =
-                client.PlayerObject.GetComponent<PlayerMovement>();
+            PlayerMovement movement = client.PlayerObject.GetComponent<PlayerMovement>();
 
             if (movement == null)
             {
@@ -88,63 +125,17 @@ public class PlayerSpawner : NetworkBehaviour
                 continue;
             }
 
-            Vector3 spawnPosition =
-                spawnPoints[nextSpawnIndex].position;
+            Vector3 spawnPosition = spawnPoints[nextSpawnIndex].position;
 
             movement.AssignSpawnPosition(spawnPosition);
 
             assignedPlayers.Add(client.ClientId);
 
-            Debug.Log(
-                $"Assigned spawn {nextSpawnIndex} to client {client.ClientId}"
-            );
+            Debug.Log($"Assigned spawn {nextSpawnIndex} to client {client.ClientId}");
 
             nextSpawnIndex++;
         }
     }
-
-    private void Update()
-    {
-        if (!IsServer || matchStarted || fadeStarted)
-            return;
-
-        AssignSpawnPositions();
-
-        var clients = NetworkManager.ConnectedClientsList;
-
-        if (SessionManager.CurrentSession == null)
-            return;
-
-        int expectedPlayers = SessionManager.CurrentSession.Players.Count;
-
-        if (expectedPlayers == 0 || clients.Count != expectedPlayers)
-            return;
-
-        if (assignedPlayers.Count != clients.Count)
-            return;
-
-        foreach (var client in clients)
-        {
-            if (client.PlayerObject == null)
-                return;
-
-            PlayerMovement movement =
-                client.PlayerObject.GetComponent<PlayerMovement>();
-
-            if (movement == null)
-                return;
-
-            if (!movement.HasAppliedSpawn())
-                return;
-        }
-
-        fadeStarted = true;
-
-        Debug.Log("All players spawned! Starting loading screen fade.");
-
-        StartFadeRpc();
-    }
-
 
     [Rpc(SendTo.ClientsAndHost, InvokePermission = RpcInvokePermission.Server)]
     private void StartFadeRpc()
@@ -197,8 +188,7 @@ public class PlayerSpawner : NetworkBehaviour
             if (client.PlayerObject == null)
                 continue;
 
-            PlayerMovement movement =
-                client.PlayerObject.GetComponent<PlayerMovement>();
+            PlayerMovement movement = client.PlayerObject.GetComponent<PlayerMovement>();
 
             if (movement != null)
                 movement.EnableMovement();

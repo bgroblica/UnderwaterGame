@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Unity.Services.Multiplayer;
@@ -6,6 +5,7 @@ using Unity.Services.Authentication;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using Unity.Netcode;
 
 public class SessionManager : MonoBehaviour
 {
@@ -14,6 +14,10 @@ public class SessionManager : MonoBehaviour
     public static ISession CurrentSession { get; private set; }
 
     private bool isCreatingSession = false;
+    private bool isStoppingMatchNetwork = false;
+    private bool isReturningToLobby = false;
+
+    private float nextReturnAttempt = 0f;
 
     private void Awake()
     {
@@ -27,9 +31,66 @@ public class SessionManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    // ==========================================
-    // CREATE SESSION
-    // ==========================================
+    private void Update()
+    {
+        if (SceneManager.GetActiveScene().name != "GameTesting")
+        {
+            isReturningToLobby = false;
+            return;
+        }
+
+        if (CurrentSession == null || isReturningToLobby || isStoppingMatchNetwork)
+            return;
+
+        if (CurrentSession.Network.State != NetworkState.Stopped)
+            return;
+
+        NetworkManager networkManager = NetworkManager.Singleton;
+
+        if (networkManager != null && (networkManager.IsListening || networkManager.ShutdownInProgress))
+            return;
+
+        if (Time.realtimeSinceStartup < nextReturnAttempt)
+            return;
+
+        isReturningToLobby = true;
+
+        ReturnToLobby();
+    }
+
+    private async void ReturnToLobby()
+    {
+        var session = CurrentSession;
+
+        try
+        {
+            session.CurrentPlayer.SetProperty("isReady", new PlayerProperty(visibility: VisibilityPropertyOptions.Member, value: "false"));
+
+            await session.SaveCurrentPlayerDataAsync();
+
+            await session.RefreshAsync();
+
+            Debug.Log("Local ready state reset.");
+        }
+        catch (Exception e)
+        {
+            Debug.LogError("Failed to reset player data: " + e);
+
+            nextReturnAttempt = Time.realtimeSinceStartup + 3f;
+            isReturningToLobby = false;
+
+            return;
+        }
+
+        if (CurrentSession != session)
+            return;
+
+        Debug.Log("Returning to existing lobby.");
+
+        Time.timeScale = 1f;
+
+        SceneManager.LoadScene("LobbyTesting");
+    }
 
     public async void CreateSession()
     {
@@ -63,8 +124,7 @@ public class SessionManager : MonoBehaviour
                 IsPrivate = false
             };
 
-            CurrentSession =
-                await MultiplayerService.Instance.CreateSessionAsync(options);
+            CurrentSession = await MultiplayerService.Instance.CreateSessionAsync(options);
 
             Debug.Log("Session created successfully!");
             Debug.Log("Session ID: " + CurrentSession.Id);
@@ -84,10 +144,6 @@ public class SessionManager : MonoBehaviour
         }
     }
 
-    // ==========================================
-    // SET LOCAL PLAYER DATA
-    // ==========================================
-
     public static async Task SetLocalPlayerDataAsync(bool isHost)
     {
         if (CurrentSession == null)
@@ -98,10 +154,7 @@ public class SessionManager : MonoBehaviour
 
         string playerId = AuthenticationService.Instance.PlayerId;
 
-        string shortId = playerId.Substring(
-            0,
-            Math.Min(6, playerId.Length)
-        );
+        string shortId = playerId.Substring(0, Math.Min(6, playerId.Length));
 
         string playerName = "Player_" + shortId;
 
@@ -109,24 +162,15 @@ public class SessionManager : MonoBehaviour
         {
             {
                 "playerName",
-                new PlayerProperty(
-                    visibility: VisibilityPropertyOptions.Member,
-                    value: playerName
-                )
+                new PlayerProperty(visibility: VisibilityPropertyOptions.Member, value: playerName)
             },
             {
                 "isReady",
-                new PlayerProperty(
-                    visibility: VisibilityPropertyOptions.Member,
-                    value: "false"
-                )
+                new PlayerProperty( visibility: VisibilityPropertyOptions.Member, value: "false")
             },
             {
                 "isHost",
-                new PlayerProperty(
-                    visibility: VisibilityPropertyOptions.Member,
-                    value: isHost.ToString()
-                )
+                new PlayerProperty(visibility: VisibilityPropertyOptions.Member, value: isHost.ToString())
             }
         };
 
@@ -140,18 +184,12 @@ public class SessionManager : MonoBehaviour
         Debug.Log("Ready: false");
     }
 
-    // ==========================================
-    // SET CURRENT SESSION
-    // ==========================================
 
     public static void SetCurrentSession(ISession session)
     {
         CurrentSession = session;
     }
 
-    // ==========================================
-    // LEAVE SESSION
-    // ==========================================
 
     public static async Task LeaveCurrentSessionAsync()
     {
@@ -191,9 +229,40 @@ public class SessionManager : MonoBehaviour
         }
     }
 
-    // ==========================================
-    // CLEAR SESSION
-    // ==========================================
+    public async void StopMatchNetwork()
+    {
+        if (isStoppingMatchNetwork)
+            return;
+
+        if (CurrentSession == null || !CurrentSession.IsHost)
+            return;
+
+        isStoppingMatchNetwork = true;
+
+        try
+        {
+            var hostSession = CurrentSession.AsHost();
+
+            Debug.Log("Stopping match network...");
+
+            await hostSession.Network.StopNetworkAsync();
+
+            Debug.Log("Match network stopped.");
+            hostSession.IsLocked = false;
+
+            await hostSession.SavePropertiesAsync();
+
+            Debug.Log("Session unlocked.");
+        }
+        catch (Exception e)
+        {
+            Debug.LogError("Failed to stop match network: " + e);
+        }
+        finally
+        {
+            isStoppingMatchNetwork = false;
+        }
+    }
 
     public static void ClearCurrentSession()
     {

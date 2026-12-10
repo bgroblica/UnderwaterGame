@@ -13,6 +13,9 @@ public class WorldItem : NetworkBehaviour, IInteractable
     [Header("Interaction")]
     [SerializeField] private float interactionDistance = 3f;
 
+    [SerializeField, Min(0f)]
+    private float serverDistanceTolerance = 0.5f;
+
     [Header("Materials")]
     [SerializeField] private Material defaultMaterial;
     [SerializeField] private Material interactMaterial;
@@ -33,7 +36,12 @@ public class WorldItem : NetworkBehaviour, IInteractable
 
             PlayerEquipment equipment = GetLocalEquipment();
 
-            return equipment != null && !equipment.HasItem && !equipment.IsDraggingHeavy;
+            if (equipment == null || equipment.HasItem || equipment.IsDraggingHeavy)
+                return false;
+
+            float distance = Vector2.Distance(transform.position, equipment.transform.position);
+
+            return distance <= interactionDistance;
         }
     }
 
@@ -71,7 +79,7 @@ public class WorldItem : NetworkBehaviour, IInteractable
 
     [Rpc(SendTo.Server,
         InvokePermission = RpcInvokePermission.Everyone)]
-    private void RequestPickupRpc( RpcParams rpcParams = default)
+    private void RequestPickupRpc(RpcParams rpcParams = default)
     {
         Debug.Log("Server received item pickup request");
         if (!IsSpawned || itemData == null)
@@ -90,8 +98,14 @@ public class WorldItem : NetworkBehaviour, IInteractable
 
         float distance = Vector2.Distance(transform.position, client.PlayerObject.transform.position);
 
-        if (distance > interactionDistance)
+        float allowedDistance = interactionDistance + serverDistanceTolerance;
+
+        if (distance > allowedDistance)
+        {
+            Debug.LogWarning($"Pickup rejected: Player {senderId} " + $"is too far away. " + $"Distance: {distance:F2}, " + $"Allowed: {allowedDistance:F2}");
+
             return;
+        }
 
         PlayerEquipment equipment = client.PlayerObject.GetComponent<PlayerEquipment>();
 

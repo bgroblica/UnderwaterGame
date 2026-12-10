@@ -103,14 +103,39 @@ public class PlayerEquipment : NetworkBehaviour
         if (!IsServer || !IsSpawned)
             return false;
 
-        if (GameManager.Instance == null || !GameManager.Instance.IsPlaying)
+        if (GameManager.Instance == null ||
+            !GameManager.Instance.IsPlaying)
             return false;
 
-        if (item == null || HasItem || IsDraggingHeavy)
+        if (item == null)
+        {
+            Debug.LogWarning("Pickup rejected: Item is null.");
             return false;
+        }
 
-        if (item.ItemId == 0 || GetItemData(item.ItemId) != item)
+        if (HasItem)
+        {
+            Debug.LogWarning("Pickup rejected: Player already has an item.");
             return false;
+        }
+
+        if (IsDraggingHeavy)
+        {
+            Debug.LogWarning("Pickup rejected: Player is dragging a heavy object.");
+            return false;
+        }
+
+        if (item.ItemId == 0)
+        {
+            Debug.LogWarning("Pickup rejected: Invalid item ID.");
+            return false;
+        }
+
+        if (GetItemData(item.ItemId) != item)
+        {
+            Debug.LogWarning($"Pickup rejected: {item.ItemName} " + $"is not correctly registered in availableItems.");
+            return false;
+        }
 
         equippedItemId.Value = item.ItemId;
 
@@ -261,8 +286,7 @@ public class PlayerEquipment : NetworkBehaviour
         return null;
     }
 
-    [Rpc(SendTo.Server,
-        InvokePermission = RpcInvokePermission.Owner)]
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
     private void RequestUseItemRpc()
     {
         if (!CanUseItem)

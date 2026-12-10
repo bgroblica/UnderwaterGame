@@ -209,6 +209,17 @@ public class LobbyUIManager : MonoBehaviour
         if (currentSession == null)
             return;
 
+        if (!isUpdatingReady)
+        {
+            if (currentSession.CurrentPlayer.Properties.TryGetValue(
+                "isReady", out var readyProperty))
+            {
+                bool.TryParse(readyProperty.Value, out isReady);
+            }
+
+            UpdateReadyButtonText();
+        }
+
         foreach (Transform child in contentParent)
         {
             Destroy(child.gameObject);
@@ -216,8 +227,7 @@ public class LobbyUIManager : MonoBehaviour
 
         var players = currentSession.Players;
 
-        playerCountText.text =
-            players.Count + "/" + currentSession.MaxPlayers;
+        playerCountText.text = players.Count + "/" + currentSession.MaxPlayers;
 
         foreach (var player in players)
         {
@@ -240,10 +250,7 @@ public class LobbyUIManager : MonoBehaviour
                 bool.TryParse(readyProperty.Value, out playerReady);
             }
 
-            LobbyPlayerEntryUI entry = Instantiate(
-                playerEntryPrefab,
-                contentParent
-            );
+            LobbyPlayerEntryUI entry = Instantiate(playerEntryPrefab, contentParent);
 
             entry.Setup(playerName, isHost, playerReady);
         }
@@ -299,30 +306,32 @@ public class LobbyUIManager : MonoBehaviour
         UpdateStartGameButton();
     
         Debug.Log("Everyone is ready! Starting Relay network...");
-    
+
         try
         {
-            await currentSession.AsHost().Network.StartRelayNetworkAsync(new RelayNetworkOptions());
-    
+            var hostSession = currentSession.AsHost();
+
+            hostSession.IsLocked = true;
+
+            await hostSession.SavePropertiesAsync();
+
+            Debug.Log("Session locked.");
+
+            await hostSession.Network
+                .StartRelayNetworkAsync(new RelayNetworkOptions());
+
             Debug.Log("Relay network started!");
 
             NetworkManager networkManager = NetworkManager.Singleton;
     
-            if (networkManager == null ||
-                !networkManager.IsListening ||
-                !networkManager.IsHost)
+            if (networkManager == null ||!networkManager.IsListening || !networkManager.IsHost)
             {
-                throw new Exception(
-                    "Relay started, but NGO host is not running."
-                );
+                throw new Exception("Relay started, but NGO host is not running.");
             }
     
             Debug.Log("NGO host is running. Loading GameTesting...");
     
-            var status = networkManager.SceneManager.LoadScene(
-                "GameTesting",
-                LoadSceneMode.Single
-            );
+            var status = networkManager.SceneManager.LoadScene("GameTesting", LoadSceneMode.Single);
     
             if (status != Unity.Netcode.SceneEventProgressStatus.Started)
             {
@@ -334,9 +343,31 @@ public class LobbyUIManager : MonoBehaviour
         catch (Exception e)
         {
             Debug.LogError("Failed to start game: " + e);
-    
-            isStartingGame = false;
-            UpdateStartGameButton();
+
+            try
+            {
+                var hostSession = currentSession.AsHost();
+
+                if (hostSession.Network.State != NetworkState.Stopped)
+                {
+                    await hostSession.Network.StopNetworkAsync();
+                }
+
+                hostSession.IsLocked = false;
+
+                await hostSession.SavePropertiesAsync();
+
+                Debug.Log("Session unlocked after failed match start.");
+            }
+            catch (Exception cleanupException)
+            {
+                Debug.LogError("Failed to clean up session: " + cleanupException);
+            }
+            finally
+            {
+                isStartingGame = false;
+                UpdateStartGameButton();
+            }
         }
     }
 

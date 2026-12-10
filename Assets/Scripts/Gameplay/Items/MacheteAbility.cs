@@ -3,79 +3,94 @@ using UnityEngine;
 
 public class MacheteAbility : ItemAbility
 {
-    [Header("Cutting")]
-    [SerializeField] private PolygonCollider2D cuttingArea;
+    [Header("Slashing & Layers")]
+    [SerializeField] private PolygonCollider2D slashingArea;
     [SerializeField] private LayerMask kelpLayer;
-
-    [Header("Scaring")]
+    [SerializeField] private LayerMask obstructionLayer;
     [SerializeField] private LayerMask fishLayer;
 
-    private readonly List<Collider2D> hitResults =
-        new List<Collider2D>();
+    private readonly List<Collider2D> hitResults = new List<Collider2D>();
 
-    private readonly HashSet<FishAi> hitFish =
-        new HashSet<FishAi>();
+    private readonly HashSet<FishAi> hitFish = new HashSet<FishAi>();
 
     public override void Use()
     {
         if (!IsServer || !IsSpawned)
             return;
 
-        if (cuttingArea == null || !cuttingArea.enabled)
+        if (slashingArea == null || !slashingArea.enabled)
             return;
 
         Physics2D.SyncTransforms();
 
-        CutKelp();
-
-        ScareFish();
-    }
-
-    private void CutKelp()
-    {
         ContactFilter2D filter = new ContactFilter2D();
 
-        filter.SetLayerMask(kelpLayer);
-        filter.useTriggers = true;
+        filter.SetLayerMask(kelpLayer | obstructionLayer | fishLayer);
 
-        hitResults.Clear();
-
-        cuttingArea.Overlap(filter, hitResults);
-
-        foreach (Collider2D hit in hitResults)
-        {
-            Kelp kelp = hit.GetComponentInParent<Kelp>();
-
-            if (kelp == null || !kelp.IsSpawned || kelp.IsCut)
-                continue;
-
-            kelp.Cut();
-        }
-    }
-
-    private void ScareFish()
-    {
-        ContactFilter2D filter = new ContactFilter2D();
-
-        filter.SetLayerMask(fishLayer);
         filter.useTriggers = true;
 
         hitResults.Clear();
         hitFish.Clear();
 
-        cuttingArea.Overlap(filter, hitResults);
+        slashingArea.Overlap(filter, hitResults);
 
         foreach (Collider2D hit in hitResults)
         {
-            FishAi fish = hit.GetComponentInParent<FishAi>();
+            int hitLayer = hit.gameObject.layer;
 
-            if (fish == null || !fish.IsSpawned)
-                continue;
+            if (IsInLayerMask(hitLayer, kelpLayer))
+            {
+                CutKelp(hit);
+            }
 
-            if (!hitFish.Add(fish))
-                continue;
+            if (IsInLayerMask(hitLayer, obstructionLayer))
+            {
+                ClearObject(hit);
+            }
 
-            fish.Scare(transform.position);
+            if (IsInLayerMask(hitLayer, fishLayer))
+            {
+                ScareFish(hit);
+            }
         }
+    }
+
+    private bool IsInLayerMask(int layer, LayerMask mask)
+    {
+        return (mask.value & (1 << layer)) != 0;
+    }
+
+    private void CutKelp(Collider2D hit)
+    {
+        Kelp kelp = hit.GetComponentInParent<Kelp>();
+
+        if (kelp == null || !kelp.IsSpawned || kelp.IsCut)
+            return;
+
+        kelp.Cut();
+    }
+
+    private void ClearObject(Collider2D hit)
+    {
+        DestructibleObject des =
+            hit.GetComponentInParent<DestructibleObject>();
+
+        if (des == null || !des.IsSpawned || des.IsCleared)
+            return;
+
+        des.Clear();
+    }
+
+    private void ScareFish(Collider2D hit)
+    {
+        FishAi fish = hit.GetComponentInParent<FishAi>();
+
+        if (fish == null || !fish.IsSpawned)
+            return;
+
+        if (!hitFish.Add(fish))
+            return;
+
+        fish.Scare(transform.position);
     }
 }

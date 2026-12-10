@@ -1,5 +1,6 @@
 using UnityEngine;
 using Unity.Netcode;
+using System.Collections;
 
 public enum MatchState
 {
@@ -14,6 +15,10 @@ public class GameManager : NetworkBehaviour
     [Header("Match Result UI")]
     [SerializeField] private GameObject victoryPanel;
     [SerializeField] private GameObject defeatPanel;
+
+    [Header("Match End Settings")]
+    [SerializeField, Min(0f)]
+    private float returnToLobbyDelay = 3f;
 
     public static GameManager Instance { get; private set; }
 
@@ -85,6 +90,24 @@ public class GameManager : NetworkBehaviour
             if (movement != null)
                 movement.DisableMovement();
         }
+
+        StartCoroutine(ReturnToLobbyRoutine());
+    }
+
+    private IEnumerator ReturnToLobbyRoutine()
+    {
+        yield return new WaitForSecondsRealtime(returnToLobbyDelay);
+
+        if (!IsServer)
+            yield break;
+
+        if (SessionManager.Instance == null)
+        {
+            Debug.LogError("SessionManager not found!");
+            yield break;
+        }
+
+        SessionManager.Instance.StopMatchNetwork();
     }
 
     private void OnMatchStateChanged(MatchState previous, MatchState current)

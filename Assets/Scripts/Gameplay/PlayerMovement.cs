@@ -153,6 +153,12 @@ public class PlayerMovement : NetworkBehaviour
         keyboardInput = Vector2.zero;
         keyboardSprinting = false;
 
+        isDragging = false;
+        currentSpeed = swimSpeed;
+
+        rb.linearVelocity = Vector2.zero;
+        rb.angularVelocity = 0f;
+
         activeKelp.Clear();
         kelpMultiplier = 1f;
 

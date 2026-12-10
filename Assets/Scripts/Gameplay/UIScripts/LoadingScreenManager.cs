@@ -13,7 +13,6 @@ public class LoadingScreenManager : MonoBehaviour
     [Header("'Start' Message")]
     [SerializeField] private GameObject startLabel;
     [SerializeField] private float startDisplayDuration = 1f;
-    [SerializeField] private Timer timerPanel;
 
     private void Awake()
     {
@@ -58,7 +57,6 @@ public class LoadingScreenManager : MonoBehaviour
     public void ShowGoMessage()
     {
         StartCoroutine(ShowGoCoroutine());
-        timerPanel.StartTimer();
     }
 
     private IEnumerator ShowGoCoroutine()
