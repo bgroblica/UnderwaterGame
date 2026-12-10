@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4406680326339116594}
   - component: {fileID: 7297825414334924996}
   - component: {fileID: 1829014963930468399}
-  m_Layer: 8
+  m_Layer: 12
   m_Name: FlashlightManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -78,7 +78,7 @@ GameObject:
   - component: {fileID: 8821029889984625787}
   - component: {fileID: 8280955932957197155}
   - component: {fileID: 6802704297571610902}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Camera
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -214,7 +214,7 @@ GameObject:
   - component: {fileID: 7128378007855552573}
   - component: {fileID: 2901421582816998182}
   - component: {fileID: 5465326021504792736}
-  m_Layer: 8
+  m_Layer: 12
   m_Name: MacheteManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -323,7 +323,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5439265990214246635}
   - component: {fileID: 5880277975803908239}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: CameraHolder
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -370,7 +370,7 @@ GameObject:
   - component: {fileID: 3753876056339447783}
   - component: {fileID: 4787344090666212092}
   - component: {fileID: 8234114262655414563}
-  m_Layer: 5
+  m_Layer: 12
   m_Name: Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -475,7 +475,7 @@ GameObject:
   - component: {fileID: 1147511596789057996}
   - component: {fileID: 6610787986963002453}
   - component: {fileID: 2890730537483894340}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Capsule
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -608,7 +608,7 @@ GameObject:
   - component: {fileID: -1913571536459587468}
   - component: {fileID: -2829867537399299655}
   - component: {fileID: 2656070064057184978}
-  m_Layer: 0
+  m_Layer: 12
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -674,7 +674,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d5a57f767e5e46a458fc5d3c628d0cbb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Netcode.Runtime::Unity.Netcode.NetworkObject
-  GlobalObjectIdHash: 3350692071
+  GlobalObjectIdHash: 604515642
   InScenePlacedSourceGlobalObjectIdHash: 604515642
   m_InScenePlacedDisabledByDefault: 0
   DeferredDespawnTick: 0
