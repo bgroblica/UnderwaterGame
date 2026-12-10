@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Unity.Services.Multiplayer;
-using Unity.Services.Authentication;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -92,51 +91,59 @@ public class SessionManager : MonoBehaviour
         SceneManager.LoadScene("LobbyTesting");
     }
 
-    public async void CreateSession()
+    public async Task<bool> CreateSessionAsync(string lobbyName)
     {
-        if (isCreatingSession)
-            return;
+        if (isCreatingSession || CurrentSession != null)
+            return false;
+
+        if (!PlayerProfile.HasName)
+        {
+            Debug.LogWarning("Choose a player name first!");
+            return false;
+        }
+
+        if (!PlayerProfile.IsValidLobbyName(lobbyName))
+        {
+            Debug.LogWarning("Invalid lobby name!");
+            return false;
+        }
 
         if (UnityServicesInitializer.Instance == null ||
             !UnityServicesInitializer.Instance.IsInitialized)
         {
             Debug.LogError("Unity Services are not initialized!");
-            return;
+            return false;
         }
 
         isCreatingSession = true;
 
         try
         {
-            string playerId = AuthenticationService.Instance.PlayerId;
-
-            string shortId = playerId.Substring(
-                0,
-                Math.Min(6, playerId.Length)
-            );
-
-            string hostName = "Player_" + shortId;
-
             SessionOptions options = new SessionOptions
             {
-                Name = hostName,
+                Name = lobbyName.Trim(),
                 MaxPlayers = 4,
-                IsPrivate = false
+                IsPrivate = false,
+
+                PlayerProperties = BuildLocalPlayerProperties(true)
             };
 
             CurrentSession = await MultiplayerService.Instance.CreateSessionAsync(options);
 
             Debug.Log("Session created successfully!");
             Debug.Log("Session ID: " + CurrentSession.Id);
-            Debug.Log("Session name: " + hostName);
-
-            await SetLocalPlayerDataAsync(true);
+            Debug.Log("Session name: " + CurrentSession.Name);
+            Debug.Log("Player name: " + PlayerProfile.PlayerName);
 
             SceneManager.LoadScene("LobbyTesting");
+
+            return true;
         }
         catch (Exception e)
         {
             Debug.LogError("Failed to create session: " + e);
+
+            return false;
         }
         finally
         {
@@ -144,44 +151,31 @@ public class SessionManager : MonoBehaviour
         }
     }
 
-    public static async Task SetLocalPlayerDataAsync(bool isHost)
+    public static Dictionary<string, PlayerProperty>
+        BuildLocalPlayerProperties(bool isHost)
     {
-        if (CurrentSession == null)
+        if (!PlayerProfile.HasName)
         {
-            Debug.LogError("Cannot set player data: no active session!");
-            return;
+            throw new InvalidOperationException(
+                "Player must choose a valid name first."
+            );
         }
 
-        string playerId = AuthenticationService.Instance.PlayerId;
-
-        string shortId = playerId.Substring(0, Math.Min(6, playerId.Length));
-
-        string playerName = "Player_" + shortId;
-
-        var properties = new Dictionary<string, PlayerProperty>
+        return new Dictionary<string, PlayerProperty>
         {
-            {
-                "playerName",
-                new PlayerProperty(visibility: VisibilityPropertyOptions.Member, value: playerName)
-            },
-            {
-                "isReady",
-                new PlayerProperty( visibility: VisibilityPropertyOptions.Member, value: "false")
-            },
-            {
-                "isHost",
-                new PlayerProperty(visibility: VisibilityPropertyOptions.Member, value: isHost.ToString())
-            }
+        {
+            "playerName",
+            new PlayerProperty(visibility: VisibilityPropertyOptions.Member, value: PlayerProfile.PlayerName)
+        },
+        {
+            "isReady",
+            new PlayerProperty( visibility: VisibilityPropertyOptions.Member, value: "false")
+        },
+        {
+            "isHost",
+            new PlayerProperty(visibility: VisibilityPropertyOptions.Member, value: isHost.ToString())
+        }
         };
-
-        CurrentSession.CurrentPlayer.SetProperties(properties);
-
-        await CurrentSession.SaveCurrentPlayerDataAsync();
-
-        Debug.Log("Player data saved!");
-        Debug.Log("Player name: " + playerName);
-        Debug.Log("Host: " + isHost);
-        Debug.Log("Ready: false");
     }
 
 

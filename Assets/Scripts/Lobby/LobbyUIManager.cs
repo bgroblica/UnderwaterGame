@@ -1,4 +1,3 @@
-
 using UnityEngine;
 using Unity.Services.Multiplayer;
 using System.Collections.Generic;
@@ -7,7 +6,6 @@ using TMPro;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using Unity.Netcode;
-using Unity.Services.Relay;
 
 public class LobbyUIManager : MonoBehaviour
 {
@@ -19,6 +17,9 @@ public class LobbyUIManager : MonoBehaviour
     [Header("Player Panels")]
     [SerializeField] private GameObject hostPanel;
     [SerializeField] private GameObject playerPanel;
+
+    [Header("Lobby Information")]
+    [SerializeField] private TMP_Text lobbyNameText;
 
     [Header("Lobby Buttons")]
     [SerializeField] private Button hostReadyButton;
@@ -132,10 +133,7 @@ public class LobbyUIManager : MonoBehaviour
             {
                 {
                     "isReady",
-                    new PlayerProperty(
-                        visibility: Unity.Services.Multiplayer.VisibilityPropertyOptions.Member,
-                        value: newReadyState.ToString().ToLower()
-                    )
+                    new PlayerProperty(visibility: Unity.Services.Multiplayer.VisibilityPropertyOptions.Member, value: newReadyState.ToString().ToLower())
                 }
             };
     
@@ -208,6 +206,11 @@ public class LobbyUIManager : MonoBehaviour
     {
         if (currentSession == null)
             return;
+
+        if (lobbyNameText != null)
+        {
+            lobbyNameText.text = currentSession.Name;
+        }
 
         if (!isUpdatingReady)
         {

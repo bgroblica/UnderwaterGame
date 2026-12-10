@@ -19,6 +19,8 @@ public class LobbyBrowser : MonoBehaviour
     private bool isRefreshing = false;
     private bool isJoining = false;
 
+    public bool IsJoining => isJoining;
+
     public async void RefreshSessions()
     {
         if (isRefreshing || isJoining)
@@ -94,17 +96,35 @@ public class LobbyBrowser : MonoBehaviour
         if (isJoining || isRefreshing)
             return;
 
+        if (SessionManager.CurrentSession != null)
+            return;
+
+        if (!PlayerProfile.HasName)
+        {
+            statusText.text = "Choose a player name first!";
+            return;
+        }
+
+        if (UnityServicesInitializer.Instance == null || !UnityServicesInitializer.Instance.IsInitialized)
+        {
+            statusText.text = "Services are not initialized.";
+            return;
+        }
+
         isJoining = true;
+
         statusText.text = "Joining game...";
 
         try
         {
-            ISession joinedSession =
-                await MultiplayerService.Instance.JoinSessionByIdAsync(sessionId);
+            JoinSessionOptions options = new JoinSessionOptions
+            {
+                PlayerProperties = SessionManager.BuildLocalPlayerProperties(false)
+            };
+
+            ISession joinedSession = await MultiplayerService.Instance.JoinSessionByIdAsync(sessionId, options);
 
             SessionManager.SetCurrentSession(joinedSession);
-
-            await SessionManager.SetLocalPlayerDataAsync(false);
 
             Debug.Log("Successfully joined session: " + joinedSession.Name);
 
@@ -113,6 +133,7 @@ public class LobbyBrowser : MonoBehaviour
         catch (Exception e)
         {
             statusText.text = "Failed to join game.";
+
             Debug.LogError("Failed to join session: " + e);
         }
         finally

@@ -4586,7 +4586,7 @@ MonoBehaviour:
   darknessStart: {fileID: 54946996}
   darknessEnd: {fileID: 1845939640}
   darknessColor: {r: 0.02042717, g: 0.02042717, b: 0.07169801, a: 1}
-  darknessFalloff: 0.45
+  darknessFalloff: 0.75
   maxDarkness: 1
   gizmoWidth: 100
 --- !u!1 &1904676768
