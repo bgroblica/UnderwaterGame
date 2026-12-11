@@ -20,6 +20,15 @@ public class PlayerMovement : NetworkBehaviour
     [SerializeField] private InputActionReference sprintActionReference;
     [SerializeField] private Camera cameraPlayer;
 
+    [Header("Knockback")]
+    [SerializeField, Min(0f)] private float knockbackStrength = 6f;
+
+    [SerializeField, Min(0.1f)] private float knockbackDeceleration = 24f;
+
+    private Vector2 knockbackVelocity;
+
+    private CameraShake cameraShake;
+
     private NetworkVariable<Vector3> initialSpawnPosition = new NetworkVariable<Vector3>(new Vector3(float.MinValue, 0, 0), NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
     private NetworkVariable<bool> hasAppliedSpawn = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
@@ -30,6 +39,7 @@ public class PlayerMovement : NetworkBehaviour
 
     private float kelpMultiplier = 1f;
 
+    private PlayerStamina stamina;
     private Rigidbody2D rb;
     private Vector2 moveInput;
     private Vector2 keyboardInput;
@@ -43,6 +53,18 @@ public class PlayerMovement : NetworkBehaviour
         rb = GetComponent<Rigidbody2D>();
         rb.gravityScale = gravity;
         currentSpeed = swimSpeed;
+
+        stamina = GetComponent<PlayerStamina>();
+
+        if (stamina == null)
+        {
+            Debug.LogError("PlayerStamina component missing!");
+        }
+
+        if (cameraPlayer != null)
+        {
+            cameraShake = cameraPlayer.GetComponent<CameraShake>();
+        }
     }
 
     public override void OnNetworkSpawn()
@@ -88,6 +110,8 @@ public class PlayerMovement : NetworkBehaviour
             rb.linearVelocity = Vector2.zero;
             rb.angularVelocity = 0f;
 
+            knockbackVelocity = Vector2.zero;
+
             return;
         }
 
@@ -95,10 +119,19 @@ public class PlayerMovement : NetworkBehaviour
 
         rb.gravityScale = gravity;
 
-        rb.MovePosition(
-            rb.position +
-            moveInput * currentSpeed * Time.fixedDeltaTime
-        );
+        Vector2 swimmingVelocity = moveInput * currentSpeed;
+
+        if (knockbackVelocity.sqrMagnitude > 0.01f)
+        {
+            swimmingVelocity *= 0.25f;
+        }
+
+        Vector2 finalVelocity =
+            swimmingVelocity + knockbackVelocity;
+
+        rb.MovePosition(rb.position + finalVelocity * Time.fixedDeltaTime);
+
+        knockbackVelocity = Vector2.MoveTowards(knockbackVelocity, Vector2.zero, knockbackDeceleration * Time.fixedDeltaTime);
 
         Rotate();
     }
@@ -158,6 +191,8 @@ public class PlayerMovement : NetworkBehaviour
 
         rb.linearVelocity = Vector2.zero;
         rb.angularVelocity = 0f;
+
+        knockbackVelocity = Vector2.zero;
 
         activeKelp.Clear();
         kelpMultiplier = 1f;
@@ -263,6 +298,39 @@ public class PlayerMovement : NetworkBehaviour
         canMove.Value = false;
     }
 
+    public void ApplyFishHit(Vector2 attackerPosition)
+    {
+        if (!IsServer || !IsSpawned)
+            return;
+
+        if (GameManager.Instance == null || !GameManager.Instance.IsPlaying)
+            return;
+
+        Vector2 direction = (Vector2)transform.position - attackerPosition;
+
+        if (direction.sqrMagnitude < 0.0001f)
+        {
+            direction = -(Vector2)transform.right;
+        }
+
+        direction.Normalize();
+
+        ReceiveFishHitRpc(direction);
+    }
+
+    [Rpc(SendTo.Owner, InvokePermission = RpcInvokePermission.Server)]
+    private void ReceiveFishHitRpc(Vector2 direction)
+    {
+        if (!IsSpawned || !IsOwner)
+            return;
+
+        knockbackVelocity = direction * knockbackStrength;
+
+        if (cameraShake != null)
+        {
+            cameraShake.Shake();
+        }
+    }
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (!IsSpawned || !IsOwner)
@@ -328,12 +396,24 @@ public class PlayerMovement : NetworkBehaviour
 
         moveInput = Vector2.ClampMagnitude(moveInput, 1f);
 
+        bool hasMovement = moveInput.sqrMagnitude > 0.01f;
+
+        bool wantsToSprint = (keyboardSprinting || mobileSprinting) && hasMovement && !isDragging;
+
+        bool isSprinting = stamina != null && stamina.ProcessSprint(wantsToSprint, Time.fixedDeltaTime);
+
         if (isDragging)
+        {
             currentSpeed = swimPenalty;
-        else if (keyboardSprinting || mobileSprinting)
+        }
+        else if (isSprinting)
+        {
             currentSpeed = swimFastSpeed;
+        }
         else
+        {
             currentSpeed = swimSpeed;
+        }
 
         UpdateKelpMultiplier();
 

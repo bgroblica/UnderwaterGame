@@ -168,6 +168,10 @@ public class SessionManager : MonoBehaviour
             new PlayerProperty(visibility: VisibilityPropertyOptions.Member, value: PlayerProfile.PlayerName)
         },
         {
+           "startingItemId",
+           new PlayerProperty(visibility: VisibilityPropertyOptions.Member, value: "0")
+        },
+        {
             "isReady",
             new PlayerProperty( visibility: VisibilityPropertyOptions.Member, value: "false")
         },

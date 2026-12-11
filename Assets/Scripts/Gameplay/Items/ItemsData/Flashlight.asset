@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ItemData
   itemId: 2
   itemName: Flashlight
-  description: Used to light the way
+  description: Used to light the way.
   icon: {fileID: 1147603651482882142, guid: 84bc3a8302f7e9d47bcd96bc5add1066, type: 3}
   worldPrefab: {fileID: 2581918738956258170, guid: be0853f4754d0c44e994f8e810c37ab9, type: 3}
   equippedSprite: {fileID: 1147603651482882142, guid: 84bc3a8302f7e9d47bcd96bc5add1066, type: 3}

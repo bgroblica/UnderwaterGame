@@ -65,6 +65,11 @@ public class PlayerSpawner : NetworkBehaviour
 
             if (!movement.HasAppliedSpawn())
                 return;
+
+            PlayerEquipment equipment = client.PlayerObject.GetComponent<PlayerEquipment>();
+
+            if (equipment == null || !equipment.HasSubmittedStartingItem)
+                return;
         }
 
         fadeStarted = true;
@@ -129,6 +134,17 @@ public class PlayerSpawner : NetworkBehaviour
 
             movement.AssignSpawnPosition(spawnPosition);
 
+            PlayerIdentity identity = client.PlayerObject.GetComponent<PlayerIdentity>();
+
+            if (identity != null)
+            {
+                identity.AssignColor(nextSpawnIndex);
+            }
+            else
+            {
+                Debug.LogError("PlayerIdentity missing!");
+            }
+
             assignedPlayers.Add(client.ClientId);
 
             Debug.Log($"Assigned spawn {nextSpawnIndex} to client {client.ClientId}");
@@ -136,6 +152,8 @@ public class PlayerSpawner : NetworkBehaviour
             nextSpawnIndex++;
         }
     }
+
+    /// RPCs
 
     [Rpc(SendTo.ClientsAndHost, InvokePermission = RpcInvokePermission.Server)]
     private void StartFadeRpc()
@@ -195,6 +213,19 @@ public class PlayerSpawner : NetworkBehaviour
         }
 
         GameManager.Instance.StartMatch();
+
+        foreach (var client in NetworkManager.ConnectedClientsList)
+        {
+            if (client.PlayerObject == null)
+                continue;
+
+            PlayerEquipment equipment =  client.PlayerObject.GetComponent<PlayerEquipment>();
+
+            if (equipment != null)
+            {
+                equipment.ApplyStartingItem();
+            }
+        }
 
         if (Timer.Instance != null)
         {

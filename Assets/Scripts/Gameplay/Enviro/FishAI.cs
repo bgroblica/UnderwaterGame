@@ -269,8 +269,18 @@ public class FishAi : NetworkBehaviour
         if (!IsServer || !canChase || !isChasing || targetPlayer == null)
             return;
 
+        if (GameManager.Instance == null || !GameManager.Instance.IsPlaying)
+            return;
+
         if (Timer.Instance == null)
             return;
+
+        PlayerMovement movement = targetPlayer.GetComponent<PlayerMovement>();
+
+        if (movement != null)
+        {
+            movement.ApplyFishHit(transform.position);
+        }
 
         Timer.Instance.GetDamage(oxygenDamage);
 
