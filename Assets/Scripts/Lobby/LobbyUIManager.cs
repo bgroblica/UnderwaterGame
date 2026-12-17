@@ -21,6 +21,9 @@ public class LobbyUIManager : MonoBehaviour
     [Header("Lobby Information")]
     [SerializeField] private TMP_Text lobbyNameText;
 
+    [Header("Lobby Money")]
+    [SerializeField] private TMP_Text lobbyMoneyAmountText;
+
     [Header("Lobby Buttons")]
     [SerializeField] private Button hostReadyButton;
     [SerializeField] private Button playerReadyButton;
@@ -261,6 +264,8 @@ public class LobbyUIManager : MonoBehaviour
         if (currentSession == null)
             return;
 
+        UpdateLobbyMoneyUI();
+
         if (lobbyNameText != null)
         {
             lobbyNameText.text = currentSession.Name;
@@ -361,6 +366,8 @@ public class LobbyUIManager : MonoBehaviour
 
         try
         {
+            await LobbyBank.SavePendingRewardAsync();
+
             var hostSession = currentSession.AsHost();
 
             hostSession.IsLocked = true;
@@ -538,5 +545,12 @@ public class LobbyUIManager : MonoBehaviour
         startGameButton.interactable = canStart;
 
         UpdateStartingItemButtons();
+    }
+    private void UpdateLobbyMoneyUI()
+    {
+        if (lobbyMoneyAmountText == null)
+            return;
+
+        lobbyMoneyAmountText.text = $"Gold: {LobbyBank.Balance}";
     }
 }

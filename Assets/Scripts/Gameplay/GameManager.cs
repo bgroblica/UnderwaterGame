@@ -79,13 +79,21 @@ public class GameManager : NetworkBehaviour
 
         Timer.Instance?.StopTimer();
 
+        if (MoneyCount.Instance != null)
+        {
+            MoneyCount.Instance.FinalizeRewards(result == MatchState.Victory);
+        }
+        else
+        {
+            Debug.LogError("MoneyCount instance not found!");
+        }
+
         foreach (var client in NetworkManager.ConnectedClientsList)
         {
             if (client.PlayerObject == null)
                 continue;
 
-            PlayerMovement movement =
-                client.PlayerObject.GetComponent<PlayerMovement>();
+            PlayerMovement movement = client.PlayerObject.GetComponent<PlayerMovement>();
 
             if (movement != null)
                 movement.DisableMovement();

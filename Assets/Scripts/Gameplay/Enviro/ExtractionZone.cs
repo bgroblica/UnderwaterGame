@@ -20,12 +20,15 @@ public class ExtractionZone : MonoBehaviour
         if (manager == null || !manager.IsServer || !manager.IsPlaying)
             return;
 
-        HeavyDragItem treasure = collision.GetComponentInParent<HeavyDragItem>();
+        BigTreasure treasure = collision.GetComponentInParent<BigTreasure>();
 
         if (treasure == null || !treasure.IsSpawned)
             return;
 
         if (!treasure.IsObjectiveTreasure)
+            return;
+
+        if (!treasure.TryAwardDeliveryGold())
             return;
 
         Debug.Log("Objective treasure reached the surface!");

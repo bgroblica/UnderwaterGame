@@ -5,7 +5,7 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(NetworkObject))]
 [RequireComponent(typeof(NetworkRigidbody2D))]
-public class HeavyDragItem : NetworkBehaviour, IInteractable
+public class BigTreasure : NetworkBehaviour, IInteractable
 {
     private const ulong NoHolder = ulong.MaxValue;
 
@@ -25,7 +25,14 @@ public class HeavyDragItem : NetworkBehaviour, IInteractable
     [Header("Objective")]
     [SerializeField] private bool isObjectiveTreasure = false;
 
+    [SerializeField, Min(1)]
+    private int goldValue = 250;
+
+    private bool goldAwarded = false;
+
     public bool IsObjectiveTreasure => isObjectiveTreasure;
+
+    public int GoldValue => goldValue;
 
     private MeshRenderer mr;
     private Rigidbody2D rb;
@@ -64,6 +71,8 @@ public class HeavyDragItem : NetworkBehaviour, IInteractable
         mr.material = defaultMaterial;
 
         holderClientId.OnValueChanged += OnHolderChanged;
+
+        goldAwarded = false;
 
         if (IsServer)
             rb.gravityScale = gravity;
@@ -230,5 +239,29 @@ public class HeavyDragItem : NetworkBehaviour, IInteractable
     public void OnExit()
     {
         mr.material = defaultMaterial;
+    }
+
+    public bool TryAwardDeliveryGold()
+    {
+        if (!IsServer || !IsSpawned)
+            return false;
+
+        if (!isObjectiveTreasure || goldAwarded)
+            return false;
+
+        if (GameManager.Instance == null || !GameManager.Instance.IsPlaying)
+            return false;
+
+        if (MoneyCount.Instance == null)
+            return false;
+
+        if (!MoneyCount.Instance.TryCollectGold(goldValue))
+            return false;
+
+        goldAwarded = true;
+
+        Debug.Log($"Objective treasure delivered: {goldValue} gold.");
+
+        return true;
     }
 }

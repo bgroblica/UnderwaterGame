@@ -108,8 +108,7 @@ public class SessionManager : MonoBehaviour
             return false;
         }
 
-        if (UnityServicesInitializer.Instance == null ||
-            !UnityServicesInitializer.Instance.IsInitialized)
+        if (UnityServicesInitializer.Instance == null || !UnityServicesInitializer.Instance.IsInitialized)
         {
             Debug.LogError("Unity Services are not initialized!");
             return false;
@@ -125,7 +124,14 @@ public class SessionManager : MonoBehaviour
                 MaxPlayers = 4,
                 IsPrivate = false,
 
-                PlayerProperties = BuildLocalPlayerProperties(true)
+                PlayerProperties = BuildLocalPlayerProperties(true),
+
+                SessionProperties = new Dictionary<string, SessionProperty>
+                {
+                    {
+                        LobbyBank.MoneyKey, new SessionProperty(value: "0", visibility: VisibilityPropertyOptions.Member)
+                    }
+                },
             };
 
             CurrentSession = await MultiplayerService.Instance.CreateSessionAsync(options);
@@ -151,8 +157,7 @@ public class SessionManager : MonoBehaviour
         }
     }
 
-    public static Dictionary<string, PlayerProperty>
-        BuildLocalPlayerProperties(bool isHost)
+    public static Dictionary<string, PlayerProperty>BuildLocalPlayerProperties(bool isHost)
     {
         if (!PlayerProfile.HasName)
         {
@@ -241,11 +246,25 @@ public class SessionManager : MonoBehaviour
         {
             var hostSession = CurrentSession.AsHost();
 
+            try
+            {
+                await LobbyBank.SavePendingRewardAsync();
+
+                Debug.Log($"Current lobby gold: {LobbyBank.Balance}");
+            }
+            catch (Exception e)
+            {
+                Debug.LogError("Failed to save lobby gold: " + e);
+            }
+
+
             Debug.Log("Stopping match network...");
 
             await hostSession.Network.StopNetworkAsync();
 
             Debug.Log("Match network stopped.");
+
+
             hostSession.IsLocked = false;
 
             await hostSession.SavePropertiesAsync();
