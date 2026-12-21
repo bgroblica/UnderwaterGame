@@ -6,16 +6,13 @@ public class FishAnimationEvents : MonoBehaviour
 
     public void StartLunge()
     {
-        fishAi.StartLunge();
-    }
-
-    public void ApplyBiteDamage()
-    {
-        fishAi.ApplyBiteDamage();
+        if (fishAi != null)
+            fishAi.StartLunge();
     }
 
     public void FinishAttack()
     {
-        fishAi.FinishAttack();
+        if (fishAi != null)
+            fishAi.FinishAttack();
     }
 }

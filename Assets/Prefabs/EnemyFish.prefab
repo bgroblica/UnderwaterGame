@@ -36,6 +36,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 945131089890394093}
+  - {fileID: 1630480467014759289}
   - {fileID: 8557350756643931873}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -134,17 +135,28 @@ MonoBehaviour:
   rangeTarget: 0.8
   fishNormalAcceleration: 20
   rotationNormalSpeed: 360
-  attackRange: 1
-  oxygenDamage: 10
-  timeToChasesAgain: 3
   detectRange: 5
   loseTargetRange: 8
   detectionInterval: 0.25
+  attackRange: 4
+  oxygenDamage: 10
+  timeToChasesAgain: 3
+  lungeSpeed: 20
+  lungeAcceleration: 150
+  lungeDeceleration: 600
+  lungeDuration: 0.4
+  attackTimeout: 1.5
+  recoveryDuration: 0.3
+  mouthHitbox: {fileID: 4516543825765230455}
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 4096
   speedFlee: 12
   fishFleeAcceleration: 35
   fleeDuration: 5
   rotationFleeSpeed: 480
   animator: {fileID: 8437309249596988070}
+  spriteRenderer: {fileID: 5481643654706671373}
   patrolAnimationSpeed: 1
   chaseAnimationSpeed: 1.5
   fleeAnimationSpeed: 2
@@ -291,6 +303,7 @@ GameObject:
   - component: {fileID: 8557350756643931873}
   - component: {fileID: 5481643654706671373}
   - component: {fileID: 8437309249596988070}
+  - component: {fileID: 7845337299649894437}
   m_Layer: 9
   m_Name: FishSprites
   m_TagString: Untagged
@@ -394,3 +407,85 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &7845337299649894437
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2129828013679641958}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 477ee8cd91fe82c41b7c791b8db614f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FishAnimationEvents
+  fishAi: {fileID: 1532594217769067672}
+--- !u!1 &5899397295988124832
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1630480467014759289}
+  - component: {fileID: 4516543825765230455}
+  m_Layer: 9
+  m_Name: FishMouthTrigger
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1630480467014759289
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5899397295988124832}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: -0.7071068, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5961986366327577435}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: -90}
+--- !u!70 &4516543825765230455
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5899397295988124832}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 1}
+  m_Size: {x: 1.8, y: 1.5}
+  m_Direction: 1

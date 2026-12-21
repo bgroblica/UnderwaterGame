@@ -62,6 +62,8 @@ AnimationClip:
       value: {fileID: -1793842948, guid: 70425614e217d284dad89cb02ed396f7, type: 3}
     - time: 1
       value: {fileID: -214346810, guid: 70425614e217d284dad89cb02ed396f7, type: 3}
+    - time: 1.05
+      value: {fileID: -1510849291, guid: 70425614e217d284dad89cb02ed396f7, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
@@ -105,12 +107,13 @@ AnimationClip:
     - {fileID: -956306731, guid: 70425614e217d284dad89cb02ed396f7, type: 3}
     - {fileID: -1793842948, guid: 70425614e217d284dad89cb02ed396f7, type: 3}
     - {fileID: -214346810, guid: 70425614e217d284dad89cb02ed396f7, type: 3}
+    - {fileID: -1510849291, guid: 70425614e217d284dad89cb02ed396f7, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 1.05
+    m_StopTime: 1.0999999
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0
