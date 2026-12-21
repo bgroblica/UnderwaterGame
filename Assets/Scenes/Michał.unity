@@ -1976,6 +1976,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6572451663681617171, guid: 542511dd24c83f647822f2d10d21d5b7, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 4293728669
+      objectReference: {fileID: 0}
     - target: {fileID: 6855239800440906090, guid: 542511dd24c83f647822f2d10d21d5b7, type: 3}
       propertyPath: m_Name
       value: PlayerModel
@@ -1983,7 +1987,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1851356905438133626, guid: 542511dd24c83f647822f2d10d21d5b7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 0}
   m_SourcePrefab: {fileID: 100100000, guid: 542511dd24c83f647822f2d10d21d5b7, type: 3}
 --- !u!1 &1817950209
 GameObject:
