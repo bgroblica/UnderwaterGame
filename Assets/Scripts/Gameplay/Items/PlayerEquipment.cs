@@ -7,8 +7,10 @@ public class PlayerEquipment : NetworkBehaviour
 {
     [Header("References")]
     [Header("Player Visuals")]
-    [SerializeField] private SpriteRenderer playerSpriteRenderer;
-    [SerializeField] private Sprite defaultSprite;
+    [SerializeField] private Animator animator;
+
+    private static readonly int ItemStateHash = Animator.StringToHash("ItemState");
+    private static readonly int DraggingHash = Animator.StringToHash("Dragging");
     public bool HasSubmittedStartingItem => hasSubmittedStartingItem;
 
     [Header("Available Items")]
@@ -23,7 +25,6 @@ public class PlayerEquipment : NetworkBehaviour
     private int startingItemId;
     private bool hasSubmittedStartingItem;
     private bool startingItemApplied;
-
 
     [Header("Input")]
     [SerializeField] private InputActionReference useItemActionReference;
@@ -85,9 +86,6 @@ public class PlayerEquipment : NetworkBehaviour
             if (MobileControls.Instance != null)
                 MobileControls.Instance.HideUseItemButton();
         }
-
-        if (playerSpriteRenderer != null)
-            playerSpriteRenderer.sprite = defaultSprite;
     }
 
     private void Update()
@@ -267,19 +265,11 @@ public class PlayerEquipment : NetworkBehaviour
 
     private void UpdateEquippedVisual()
     {
-        if (playerSpriteRenderer == null)
+        if (animator == null)
             return;
 
-        ItemData item = CurrentItem;
-
-        if (item != null && item.EquippedSprite != null)
-        {
-            playerSpriteRenderer.sprite = item.EquippedSprite;
-        }
-        else
-        {
-            playerSpriteRenderer.sprite = defaultSprite;
-        }
+        animator.SetInteger(ItemStateHash, equippedItemId.Value);
+        animator.SetBool(DraggingHash, isDraggingHeavy.Value);
     }
 
     public void DropItem()
@@ -358,6 +348,8 @@ public class PlayerEquipment : NetworkBehaviour
 
     private void OnDraggingChanged(bool previous, bool current)
     {
+        UpdateEquippedVisual();
+
         RefreshEquipmentUI();
     }
 

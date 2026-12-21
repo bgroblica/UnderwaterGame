@@ -124,6 +124,8 @@ public class GameManager : NetworkBehaviour
 
         UpdateMatchUI(current);
 
+        UpdatePlayerAnimations(current);
+
         if (MobileControls.Instance != null)
         {
             MobileControls.Instance.UpdateUseItemButton();
@@ -134,5 +136,23 @@ public class GameManager : NetworkBehaviour
     {
         victoryPanel.SetActive(state == MatchState.Victory);
         defeatPanel.SetActive(state == MatchState.Defeat);
+    }
+
+    private void UpdatePlayerAnimations(MatchState state)
+    {
+        bool drowning = state == MatchState.Defeat;
+
+        foreach (NetworkObject playerObject in NetworkManager.SpawnManager.SpawnedObjectsList)
+        {
+            if (!playerObject.IsPlayerObject)
+                continue;
+
+            PlayerMovement movement = playerObject.GetComponent<PlayerMovement>();
+
+            if (movement != null)
+            {
+                movement.SetDrowning(drowning);
+            }
+        }
     }
 }

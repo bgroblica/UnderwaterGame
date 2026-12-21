@@ -5,10 +5,6 @@ using TMPro;
 
 public class PlayerIdentity : NetworkBehaviour
 {
-    [Header("Player Visuals")]
-    [SerializeField] private MeshRenderer playerMeshRenderer;
-    [SerializeField] private Material[] playerMaterials;
-
     [Header("Player Name")]
     [SerializeField] private TMP_Text playerNameText;
     [SerializeField] private Transform nameTag;
@@ -26,10 +22,8 @@ public class PlayerIdentity : NetworkBehaviour
     public override void OnNetworkSpawn()
     {
         playerName.OnValueChanged += OnNameChanged;
-        colorIndex.OnValueChanged += OnColorChanged;
 
         UpdateName();
-        UpdateVisual();
 
         if (IsOwner && IsClient && PlayerProfile.HasName)
         {
@@ -42,7 +36,6 @@ public class PlayerIdentity : NetworkBehaviour
     public override void OnNetworkDespawn()
     {
         playerName.OnValueChanged -= OnNameChanged;
-        colorIndex.OnValueChanged -= OnColorChanged;
     }
 
     // PLAYER NAME ///////////////////////////////
@@ -72,45 +65,6 @@ public class PlayerIdentity : NetworkBehaviour
         playerNameText.text = PlayerName;
     }
 
-    // PLAYER VISUALS ////////////////////////////
-
-    public void AssignColor(int index)
-    {
-        if (!IsServer || !IsSpawned)
-            return;
-
-        if (index < 0 ||
-            index >= playerMaterials.Length)
-        {
-            Debug.LogError("Invalid player color index!");
-            return;
-        }
-
-        colorIndex.Value = index;
-    }
-
-    private void OnColorChanged(int previous, int current)
-    {
-        UpdateVisual();
-    }
-
-    private void UpdateVisual()
-    {
-        if (playerMeshRenderer == null)
-            return;
-
-        int index = colorIndex.Value;
-
-        if (index < 0 || index >= playerMaterials.Length)
-            return;
-
-        Material material = playerMaterials[index];
-
-        if (material == null)
-            return;
-
-        playerMeshRenderer.sharedMaterial = material;
-    }
 
     // NAME TAG POSITION /////////////////////////
 

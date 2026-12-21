@@ -136,15 +136,6 @@ public class PlayerSpawner : NetworkBehaviour
 
             PlayerIdentity identity = client.PlayerObject.GetComponent<PlayerIdentity>();
 
-            if (identity != null)
-            {
-                identity.AssignColor(nextSpawnIndex);
-            }
-            else
-            {
-                Debug.LogError("PlayerIdentity missing!");
-            }
-
             assignedPlayers.Add(client.ClientId);
 
             Debug.Log($"Assigned spawn {nextSpawnIndex} to client {client.ClientId}");

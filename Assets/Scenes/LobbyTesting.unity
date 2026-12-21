@@ -2713,8 +2713,8 @@ MonoBehaviour:
   playerLeaveButton: {fileID: 1349484349}
   startGameButton: {fileID: 872692856}
   startingItems:
-  - {fileID: 11400000, guid: 29a0498c04a4a7f47b02d12a0a820762, type: 2}
   - {fileID: 11400000, guid: 339cb7b6ed9d5374fae14e21ca551080, type: 2}
+  - {fileID: 11400000, guid: 29a0498c04a4a7f47b02d12a0a820762, type: 2}
   selectedItemIcon: {fileID: 387681520}
   selectedItemName: {fileID: 554383298}
   selectedItemDescription: {fileID: 1017425261}

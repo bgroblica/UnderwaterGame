@@ -1,13 +1,17 @@
 using System.Collections.Generic;
+using Unity.Netcode;
 using UnityEngine;
 
 public class MacheteAbility : ItemAbility
 {
     [Header("Slashing & Layers")]
+    [SerializeField] private Animator animator;
     [SerializeField] private PolygonCollider2D slashingArea;
     [SerializeField] private LayerMask kelpLayer;
     [SerializeField] private LayerMask obstructionLayer;
     [SerializeField] private LayerMask fishLayer;
+
+    private static readonly int SlashHash = Animator.StringToHash("Slash");
 
     private readonly List<Collider2D> hitResults = new List<Collider2D>();
 
@@ -20,6 +24,8 @@ public class MacheteAbility : ItemAbility
 
         if (slashingArea == null || !slashingArea.enabled)
             return;
+
+        PlaySlashRpc();
 
         Physics2D.SyncTransforms();
 
@@ -92,5 +98,14 @@ public class MacheteAbility : ItemAbility
             return;
 
         fish.Scare(transform.position);
+    }
+
+    [Rpc(SendTo.ClientsAndHost, InvokePermission = RpcInvokePermission.Server)]
+    private void PlaySlashRpc()
+    {
+        if (animator == null)
+            return;
+
+        animator.SetTrigger(SlashHash);
     }
 }
