@@ -8,6 +8,9 @@ using Unity.Netcode;
 
 public class SessionManager : MonoBehaviour
 {
+    [SerializeField] private string lobbySceneName;
+
+    [SerializeField] private string mapSceneName;
     public static SessionManager Instance { get; private set; }
 
     public static ISession CurrentSession { get; private set; }
@@ -32,7 +35,7 @@ public class SessionManager : MonoBehaviour
 
     private void Update()
     {
-        if (SceneManager.GetActiveScene().name != "GameTesting")
+        if (SceneManager.GetActiveScene().name != mapSceneName)
         {
             isReturningToLobby = false;
             return;
@@ -88,7 +91,7 @@ public class SessionManager : MonoBehaviour
 
         Time.timeScale = 1f;
 
-        SceneManager.LoadScene("LobbyTesting");
+        SceneManager.LoadScene("lobbySceneName");
     }
 
     public async Task<bool> CreateSessionAsync(string lobbyName)
@@ -141,7 +144,7 @@ public class SessionManager : MonoBehaviour
             Debug.Log("Session name: " + CurrentSession.Name);
             Debug.Log("Player name: " + PlayerProfile.PlayerName);
 
-            SceneManager.LoadScene("LobbyTesting");
+            SceneManager.LoadScene(lobbySceneName);
 
             return true;
         }

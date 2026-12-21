@@ -6174,6 +6174,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c59d6979ea6d94a4f8c340539ebed5f3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sessionmanager
+  lobbySceneName: Lobby
+  mapSceneName: Map1
 --- !u!224 &7778797072560771039
 RectTransform:
   m_ObjectHideFlags: 0

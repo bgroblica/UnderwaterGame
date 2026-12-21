@@ -2700,6 +2700,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 53817b5e11def4c3e83413a8861accf5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LobbyUIManager
+  menuScene: Menu
+  mapScene: Map1
   contentParent: {fileID: 610105760}
   playerEntryPrefab: {fileID: 3559981413206242872, guid: 888a001ed07b94b63b2a13c9618a77b7, type: 3}
   playerCountText: {fileID: 789996827}

@@ -9,6 +9,10 @@ using Unity.Netcode;
 
 public class LobbyUIManager : MonoBehaviour
 {
+    [Header("Scene List")]
+    [SerializeField] private string menuScene;
+    [SerializeField] private string mapScene;
+
     [Header("Player List")]
     [SerializeField] private Transform contentParent;
     [SerializeField] private LobbyPlayerEntryUI playerEntryPrefab;
@@ -251,7 +255,7 @@ public class LobbyUIManager : MonoBehaviour
         {
             await SessionManager.LeaveCurrentSessionAsync();
 
-            SceneManager.LoadScene("MenuTesting");
+            SceneManager.LoadScene(menuScene);
         }
         catch (Exception e)
         {
@@ -339,7 +343,7 @@ public class LobbyUIManager : MonoBehaviour
     
         SessionManager.ClearCurrentSession();
     
-        SceneManager.LoadScene("MenuTesting");
+        SceneManager.LoadScene(menuScene);
     }
 
 
@@ -390,7 +394,7 @@ public class LobbyUIManager : MonoBehaviour
     
             Debug.Log("NGO host is running. Loading GameTesting...");
     
-            var status = networkManager.SceneManager.LoadScene("GameTesting", LoadSceneMode.Single);
+            var status = networkManager.SceneManager.LoadScene(mapScene, LoadSceneMode.Single);
     
             if (status != Unity.Netcode.SceneEventProgressStatus.Started)
             {

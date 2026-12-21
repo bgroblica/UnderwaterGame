@@ -697,6 +697,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8003547696921556784}
+  - component: {fileID: 7916491231508895588}
   m_Layer: 0
   m_Name: NameTag
   m_TagString: Untagged
@@ -719,8 +720,20 @@ Transform:
   m_Children:
   - {fileID: 6770637107828632980}
   - {fileID: 8599354820197176491}
-  m_Father: {fileID: 5439265990214246635}
+  m_Father: {fileID: 4592314784667699193}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7916491231508895588
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1881674739046390233}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3c2ecb02c0dd1f41bcc66e8a349b269, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NametagFollow
 --- !u!1 &3997784780959761938
 GameObject:
   m_ObjectHideFlags: 0
@@ -941,7 +954,6 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3938323899270038223}
-  - {fileID: 8003547696921556784}
   m_Father: {fileID: 4592314784667699193}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &5880277975803908239
@@ -1068,6 +1080,7 @@ Transform:
   - {fileID: 6402629699854764137}
   - {fileID: 6671277770658785275}
   - {fileID: 5439265990214246635}
+  - {fileID: 8003547696921556784}
   - {fileID: 7128378007855552573}
   - {fileID: 4406680326339116594}
   m_Father: {fileID: 0}
