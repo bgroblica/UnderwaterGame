@@ -13,12 +13,7 @@ public class LobbyEntryUI : MonoBehaviour
     private string sessionId;
     private LobbyBrowser lobbyBrowser;
 
-    public void Setup(
-        string id,
-        string sessionName,
-        int playerCount,
-        int maxPlayers,
-        LobbyBrowser browser)
+    public void Setup(string id, string sessionName, int playerCount, int maxPlayers, LobbyBrowser browser)
     {
         sessionId = id;
         lobbyBrowser = browser;
