@@ -9,16 +9,16 @@ TagManager:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Background
   - Water
   - UI
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  - Obstacles
+  - Kelp
+  - ItemHitbox
+  - Fish
+  - Obstruction
+  - Item
+  - Player
   - 
   - 
   - 
