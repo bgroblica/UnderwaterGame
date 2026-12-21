@@ -48,6 +48,22 @@ public class FishAi : NetworkBehaviour
     [SerializeField] private float fleeDuration = 5f;
     [SerializeField] private float rotationFleeSpeed = 480f;
 
+    [Header("Animation")]
+    [SerializeField] private Animator animator;
+
+    [SerializeField, Min(0f)]
+    private float patrolAnimationSpeed = 1f;
+
+    [SerializeField, Min(0f)]
+    private float chaseAnimationSpeed = 1.5f;
+
+    [SerializeField, Min(0f)]
+    private float fleeAnimationSpeed = 2f;
+
+    private static readonly int SwimSpeedHash = Animator.StringToHash("SwimSpeed");
+
+    private static readonly int BiteHash = Animator.StringToHash("Bite");
+
     private float fleeEndTime;
 
     private NavMeshAgent agent;
@@ -75,6 +91,10 @@ public class FishAi : NetworkBehaviour
 
     public override void OnNetworkSpawn()
     {
+        fishState.OnValueChanged += OnFishStateChanged;
+
+        UpdateAnimationSpeed(State);
+
         agent.enabled = IsServer;
 
         if (!IsServer)
@@ -87,7 +107,39 @@ public class FishAi : NetworkBehaviour
 
     public override void OnNetworkDespawn()
     {
+        fishState.OnValueChanged -= OnFishStateChanged;
+
         agent.enabled = false;
+    }
+
+    private void OnFishStateChanged(FishState previous, FishState current)
+    {
+        UpdateAnimationSpeed(current);
+    }
+
+    private void UpdateAnimationSpeed(FishState state)
+    {
+        if (animator == null)
+            return;
+
+        float animationSpeed = patrolAnimationSpeed;
+
+        switch (state)
+        {
+            case FishState.Patrolling:
+                animationSpeed = patrolAnimationSpeed;
+                break;
+
+            case FishState.Chasing:
+                animationSpeed = chaseAnimationSpeed;
+                break;
+
+            case FishState.Fleeing:
+                animationSpeed = fleeAnimationSpeed;
+                break;
+        }
+
+        animator.SetFloat(SwimSpeedHash, animationSpeed);
     }
 
     private void Update()
@@ -275,6 +327,8 @@ public class FishAi : NetworkBehaviour
         if (Timer.Instance == null)
             return;
 
+        PlayBiteRpc();
+
         PlayerMovement movement = targetPlayer.GetComponent<PlayerMovement>();
 
         if (movement != null)
@@ -298,6 +352,15 @@ public class FishAi : NetworkBehaviour
         {
             Patrol();
         }
+    }
+
+    [Rpc(SendTo.ClientsAndHost, InvokePermission = RpcInvokePermission.Server)]
+    private void PlayBiteRpc()
+    {
+        if (animator == null)
+            return;
+
+        animator.SetTrigger(BiteHash);
     }
 
     public void Scare(Vector3 attackerPosition)
@@ -324,6 +387,8 @@ public class FishAi : NetworkBehaviour
         rotationSpeed = rotationFleeSpeed;
 
         fishAcceleration = fishFleeAcceleration;
+
+        agent.acceleration = fishAcceleration;
 
         FindEscapeWaypoint(attackerPosition);
 
@@ -396,6 +461,8 @@ public class FishAi : NetworkBehaviour
         rotationSpeed = rotationNormalSpeed;
 
         fishAcceleration = fishNormalAcceleration;
+
+        agent.acceleration = fishAcceleration;
 
         agent.ResetPath();
 
