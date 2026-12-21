@@ -1,0 +1,1893 @@
+fileFormatVersion: 2
+guid: 9379f98cd8921ce44b37a70d4042cd9d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3314856845621441189
+    second: Diver 1_0
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Diver 1_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3642
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5d467303434ff1d0800000000000000
+      internalID: -3314856845621441189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_1
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 3642
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2516aa8c941826646b692c0f8b81a874
+      internalID: -201328827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_2
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 3642
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b581b5e90463f4a4595bd885827481d3
+      internalID: 822362406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_3
+      rect:
+        serializedVersion: 2
+        x: 1818
+        y: 3642
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10ef288ffc9126b43be7216d5122ac48
+      internalID: 1199952192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_4
+      rect:
+        serializedVersion: 2
+        x: 2424
+        y: 3642
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41166a303f8882e4e8204641dbd92e10
+      internalID: 762107644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_5
+      rect:
+        serializedVersion: 2
+        x: 3030
+        y: 3642
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47ce9908b6a12594fbeb31e538b65548
+      internalID: -7775281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_6
+      rect:
+        serializedVersion: 2
+        x: 3636
+        y: 3642
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c0baae33a2c3b14e86e6c9f82ee1d2e
+      internalID: -1966691917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_7
+      rect:
+        serializedVersion: 2
+        x: 4242
+        y: 3642
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14e6b68bb4dc58f4889d8068b2c498c4
+      internalID: -587620443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_8
+      rect:
+        serializedVersion: 2
+        x: 4848
+        y: 3642
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26442b300c665c84096e9fbc61d5db98
+      internalID: 236787436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_9
+      rect:
+        serializedVersion: 2
+        x: 5454
+        y: 3642
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b568efbc5613e24f98aad7f6f8879e2
+      internalID: 2091095236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_10
+      rect:
+        serializedVersion: 2
+        x: 6060
+        y: 3642
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 803ecf575f1b40d44a843bf8683fed7a
+      internalID: -1078590401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_11
+      rect:
+        serializedVersion: 2
+        x: 6666
+        y: 3642
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c240459982cd1b4a807bcd12837ff31
+      internalID: -1482020616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3036
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 904e9323199e3e14d81fb9ed8e32740c
+      internalID: 2089931949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_13
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 3036
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c844960316bd55f429f290b01d50986e
+      internalID: 528556446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_14
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 3036
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8840bba8b9cc114b885ffbe7f50dce3
+      internalID: -225501998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_15
+      rect:
+        serializedVersion: 2
+        x: 1818
+        y: 3036
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e97dc99d9b666444883f30680296989
+      internalID: -357280709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_16
+      rect:
+        serializedVersion: 2
+        x: 2424
+        y: 3036
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06dd5574570ea8d499ae8279b398ba80
+      internalID: -1612812845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_17
+      rect:
+        serializedVersion: 2
+        x: 3030
+        y: 3036
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a0f6c83b19409a419f02a44b80dffad
+      internalID: 984943820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_18
+      rect:
+        serializedVersion: 2
+        x: 3636
+        y: 3036
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5edc12933d62bb4ea3fff296af1beca
+      internalID: -224715519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_19
+      rect:
+        serializedVersion: 2
+        x: 4242
+        y: 3036
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df33f3fbb92a48442a2bf33987892ee1
+      internalID: -1189552800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_20
+      rect:
+        serializedVersion: 2
+        x: 4848
+        y: 3036
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99a28d0716e5d06448fa6d14de58da0f
+      internalID: 518569725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_21
+      rect:
+        serializedVersion: 2
+        x: 5454
+        y: 3036
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 530b7d3d270b62c499a3af5bd1e73787
+      internalID: -52679557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_22
+      rect:
+        serializedVersion: 2
+        x: 6060
+        y: 3036
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f47235b1fe0c75c4a841d097c04a5f71
+      internalID: -1315340942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_23
+      rect:
+        serializedVersion: 2
+        x: 6666
+        y: 3036
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36e3df1d56bc3744aab42dcefeb2301e
+      internalID: -1703732097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2430
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1980f86cf081fc41aabbdfb915c01f4
+      internalID: 149834990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_25
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 2430
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7758ab2b6d198124bb1ac661b92d0fae
+      internalID: -1260536831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_26
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 2430
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9280e33caa399c840af9fe48bef96517
+      internalID: 1354199196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_27
+      rect:
+        serializedVersion: 2
+        x: 1818
+        y: 2430
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0cc524c91cf57a349b704c74e39d1d28
+      internalID: 1807703450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_28
+      rect:
+        serializedVersion: 2
+        x: 2424
+        y: 2430
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6ca78bb616ad95479b4a315fdae9470
+      internalID: -1656710955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_29
+      rect:
+        serializedVersion: 2
+        x: 3030
+        y: 2430
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6aceac9c21648c64cbfa6b17426d1700
+      internalID: -2042129900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_30
+      rect:
+        serializedVersion: 2
+        x: 3636
+        y: 2430
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ad2219ab6f17474eae12dee5b5399db
+      internalID: -311330923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_31
+      rect:
+        serializedVersion: 2
+        x: 4242
+        y: 2430
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec5b1de208db55d449833925bc53a8ef
+      internalID: -144734935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_32
+      rect:
+        serializedVersion: 2
+        x: 4848
+        y: 2430
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e4ee830bdba1e24aae8c123ab9a5f71
+      internalID: -458988507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_33
+      rect:
+        serializedVersion: 2
+        x: 5454
+        y: 2430
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18f8ec6c03c9445469c837eefe7b9ad2
+      internalID: -1434390612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_34
+      rect:
+        serializedVersion: 2
+        x: 6060
+        y: 2430
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c68ea7db0fb00fd49a2049795171af08
+      internalID: 296922276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_35
+      rect:
+        serializedVersion: 2
+        x: 6666
+        y: 2430
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57bb6929b63d25741a39297ca861a4d8
+      internalID: 474234461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1824
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15825f94859e76a499ada277dac15e15
+      internalID: -468734827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_37
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 1824
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94b5b951397db454083e602923384a01
+      internalID: 1521248036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_38
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 1824
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c532bcf3f369924ba8088a708756f1c
+      internalID: -332477305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_39
+      rect:
+        serializedVersion: 2
+        x: 1818
+        y: 1824
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 915bc8140fc46884093c1c4e887dec3c
+      internalID: -788655067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_40
+      rect:
+        serializedVersion: 2
+        x: 2424
+        y: 1824
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a209ad0c39a4c844bfbe7d482c6ebc8
+      internalID: -545836080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_41
+      rect:
+        serializedVersion: 2
+        x: 3030
+        y: 1824
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b250767213010ff4d801b14e7284b565
+      internalID: 1783393192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_42
+      rect:
+        serializedVersion: 2
+        x: 3636
+        y: 1824
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6f70a28d7281dc498d3d535c8ffcc68
+      internalID: -385858210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_43
+      rect:
+        serializedVersion: 2
+        x: 4242
+        y: 1824
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 358fe99a005c3a2498dcac7413b29aa5
+      internalID: -1464008597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_44
+      rect:
+        serializedVersion: 2
+        x: 4848
+        y: 1824
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5de89f6a338a1584daa4f856917f0d36
+      internalID: -575921934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_45
+      rect:
+        serializedVersion: 2
+        x: 5454
+        y: 1824
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4f80179649da2445804a413bca1ef53
+      internalID: 551889206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_46
+      rect:
+        serializedVersion: 2
+        x: 6060
+        y: 1824
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61e40684d1c2c284e81f82fda3b96db7
+      internalID: -183902289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_47
+      rect:
+        serializedVersion: 2
+        x: 6666
+        y: 1824
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 585a6c6a9bfa1c44eaa0247e663bd017
+      internalID: -1536563496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1218
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1da3cc6ee9a5b54d99e443bb532a25a
+      internalID: -950607131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_49
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 1218
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 854fa39d1c85bd641a8dc555345eb346
+      internalID: -1743135177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_50
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 1218
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4657389613340094da7d285b7dca1b51
+      internalID: -845838453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_51
+      rect:
+        serializedVersion: 2
+        x: 1818
+        y: 1218
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be8de17687f5c124487355b4a068abdd
+      internalID: -457842711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_52
+      rect:
+        serializedVersion: 2
+        x: 2424
+        y: 1218
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9d886957ff50db4daa2f04a81b9e555
+      internalID: -1791442691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_53
+      rect:
+        serializedVersion: 2
+        x: 3030
+        y: 1218
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f745f828e0392642a8b3548b10729da
+      internalID: 1769450400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_54
+      rect:
+        serializedVersion: 2
+        x: 3636
+        y: 1218
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2aa1204ba44f8b34792088768ed02636
+      internalID: -958430829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_55
+      rect:
+        serializedVersion: 2
+        x: 4242
+        y: 1218
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20349cce788f2d34b9b4a02cd72dc19a
+      internalID: -37933561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_56
+      rect:
+        serializedVersion: 2
+        x: 4848
+        y: 1218
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4d69d1730551c74891471d33f168589
+      internalID: 1102015394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_57
+      rect:
+        serializedVersion: 2
+        x: 5454
+        y: 1218
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7e59ceda6d568b4cb530862140a39db
+      internalID: 1294961902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_58
+      rect:
+        serializedVersion: 2
+        x: 6060
+        y: 1218
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c3dfb81c0befa84f8a8717fb77b8ee3
+      internalID: 1609426788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_59
+      rect:
+        serializedVersion: 2
+        x: 6666
+        y: 1218
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c0fb2b698a2fb14387ce02c957277f0
+      internalID: -631473561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_60
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 612
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fe711bcdb750c34cac22313a2cbafad
+      internalID: -1083050031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_61
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 612
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e1f501686dfc6547aade02e6171543e
+      internalID: 488001539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_62
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 612
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad0eba09d5058b64ca446668125c935c
+      internalID: -709755454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_63
+      rect:
+        serializedVersion: 2
+        x: 1818
+        y: 612
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1a18cf7a0f95914189f9150ed9c9bac
+      internalID: -1136970307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_64
+      rect:
+        serializedVersion: 2
+        x: 2424
+        y: 612
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81b8da382d94abe46bca38b7a77ac2e7
+      internalID: 713556542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_65
+      rect:
+        serializedVersion: 2
+        x: 3030
+        y: 612
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3b786107b55fce48a5d4d7b8036fea7
+      internalID: 120508131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_66
+      rect:
+        serializedVersion: 2
+        x: 3636
+        y: 612
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93b3ac42d8714ee42b6b0062614e59a6
+      internalID: -287015388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_67
+      rect:
+        serializedVersion: 2
+        x: 4242
+        y: 612
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0577fff3fc05664ebe70e743b5d8bf7
+      internalID: 2125348677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_68
+      rect:
+        serializedVersion: 2
+        x: 4848
+        y: 612
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66b902cda3ba94245b363a8fb3e3e608
+      internalID: -2027248058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_69
+      rect:
+        serializedVersion: 2
+        x: 5454
+        y: 612
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f573891061bcd954389ceba9d0f9bcc1
+      internalID: 1610835351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_70
+      rect:
+        serializedVersion: 2
+        x: 6060
+        y: 612
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90c73b47a90ccce4a8382417c5746e8e
+      internalID: -1031694519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_71
+      rect:
+        serializedVersion: 2
+        x: 6666
+        y: 612
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3cf8173b95566a04aa7737f121783149
+      internalID: 2057197326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_72
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 6
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b3350eb7b151f94d9abe1455490eacc
+      internalID: -87524253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_73
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 6
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8971b09228afdb4dab6434bef9139be
+      internalID: 1358221380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_74
+      rect:
+        serializedVersion: 2
+        x: 1212
+        y: 6
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 557ce57c66391af42af2cbf5c5fd449c
+      internalID: 63884937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_75
+      rect:
+        serializedVersion: 2
+        x: 1818
+        y: 6
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a91b15caf518524bb60f26987cc794b
+      internalID: 56692037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Diver 1_76
+      rect:
+        serializedVersion: 2
+        x: 2424
+        y: 6
+        width: 606
+        height: 606
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5e1989d22313184dbb87db1d5396254
+      internalID: -842239790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: b82b2f57892abf54b902a27ba89c8e99
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":12.0,"y":7.0},"gridSpriteSize":{"x":606.0,"y":606.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Diver 1_0: -3314856845621441189
+      Diver 1_1: -201328827
+      Diver 1_10: -1078590401
+      Diver 1_11: -1482020616
+      Diver 1_12: 2089931949
+      Diver 1_13: 528556446
+      Diver 1_14: -225501998
+      Diver 1_15: -357280709
+      Diver 1_16: -1612812845
+      Diver 1_17: 984943820
+      Diver 1_18: -224715519
+      Diver 1_19: -1189552800
+      Diver 1_2: 822362406
+      Diver 1_20: 518569725
+      Diver 1_21: -52679557
+      Diver 1_22: -1315340942
+      Diver 1_23: -1703732097
+      Diver 1_24: 149834990
+      Diver 1_25: -1260536831
+      Diver 1_26: 1354199196
+      Diver 1_27: 1807703450
+      Diver 1_28: -1656710955
+      Diver 1_29: -2042129900
+      Diver 1_3: 1199952192
+      Diver 1_30: -311330923
+      Diver 1_31: -144734935
+      Diver 1_32: -458988507
+      Diver 1_33: -1434390612
+      Diver 1_34: 296922276
+      Diver 1_35: 474234461
+      Diver 1_36: -468734827
+      Diver 1_37: 1521248036
+      Diver 1_38: -332477305
+      Diver 1_39: -788655067
+      Diver 1_4: 762107644
+      Diver 1_40: -545836080
+      Diver 1_41: 1783393192
+      Diver 1_42: -385858210
+      Diver 1_43: -1464008597
+      Diver 1_44: -575921934
+      Diver 1_45: 551889206
+      Diver 1_46: -183902289
+      Diver 1_47: -1536563496
+      Diver 1_48: -950607131
+      Diver 1_49: -1743135177
+      Diver 1_5: -7775281
+      Diver 1_50: -845838453
+      Diver 1_51: -457842711
+      Diver 1_52: -1791442691
+      Diver 1_53: 1769450400
+      Diver 1_54: -958430829
+      Diver 1_55: -37933561
+      Diver 1_56: 1102015394
+      Diver 1_57: 1294961902
+      Diver 1_58: 1609426788
+      Diver 1_59: -631473561
+      Diver 1_6: -1966691917
+      Diver 1_60: -1083050031
+      Diver 1_61: 488001539
+      Diver 1_62: -709755454
+      Diver 1_63: -1136970307
+      Diver 1_64: 713556542
+      Diver 1_65: 120508131
+      Diver 1_66: -287015388
+      Diver 1_67: 2125348677
+      Diver 1_68: -2027248058
+      Diver 1_69: 1610835351
+      Diver 1_7: -587620443
+      Diver 1_70: -1031694519
+      Diver 1_71: 2057197326
+      Diver 1_72: -87524253
+      Diver 1_73: 1358221380
+      Diver 1_74: 63884937
+      Diver 1_75: 56692037
+      Diver 1_76: -842239790
+      Diver 1_8: 236787436
+      Diver 1_9: 2091095236
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
