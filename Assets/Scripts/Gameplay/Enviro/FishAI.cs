@@ -9,6 +9,7 @@ public class FishAi : NetworkBehaviour
     {
         Patrolling,
         Chasing,
+        Attacking,
         Fleeing
     }
 
@@ -28,6 +29,11 @@ public class FishAi : NetworkBehaviour
     [SerializeField] private float attackRange = 1f;
     [SerializeField] private float oxygenDamage = 10f;
     [SerializeField] private float timeToChasesAgain = 3f;
+
+    [SerializeField] private float lungeSpeed = 16f;
+    [SerializeField] private float lungeAcceleration = 60f;
+    [SerializeField] private float biteHitRange = 1.2f;
+    [SerializeField] private float attackTimeout = 1.5f;
 
     private float nextAttackTime = 0f;
 

@@ -1,12 +1,15 @@
 fileFormatVersion: 2
 guid: 70425614e217d284dad89cb02ed396f7
 TextureImporter:
-  internalIDToNameTable: []
+  internalIDToNameTable:
+  - first:
+      213: -564814662061335941
+    second: Barracuda_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
     mipMapMode: 0
-    enableMipMap: 1
+    enableMipMap: 0
     sRGBTexture: 1
     linearTexture: 0
     fadeOut: 0
@@ -37,13 +40,13 @@ TextureImporter:
     filterMode: 1
     aniso: 1
     mipBias: 0
-    wrapU: 0
-    wrapV: 0
+    wrapU: 1
+    wrapV: 1
     wrapW: 0
-  nPOTScale: 1
+  nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 0
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -52,9 +55,9 @@ TextureImporter:
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
-  alphaIsTransparency: 0
+  alphaIsTransparency: 1
   spriteTessellationDetail: -1
-  textureType: 0
+  textureType: 8
   textureShape: 1
   singleChannelComponent: 0
   flipbookRows: 1
@@ -69,7 +72,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -93,14 +96,929 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: Barracuda_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3208
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7ad6efae006928f0800000000000000
+      internalID: -564814662061335941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_1
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 3208
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b00587309f84f3a4c9df663ae72c7f2a
+      internalID: 1513489156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_2
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 3208
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae0f51e110f712547bee647ebca9cbf3
+      internalID: 625912123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_3
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 3208
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29577a1ce940570428760aa771ca83b0
+      internalID: -1945578823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_4
+      rect:
+        serializedVersion: 2
+        x: 3200
+        y: 3208
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 080fe1e843ca71c4c8afd4cd869ddc45
+      internalID: 1496605408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2807
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bdca6a85089bc7b48b15c94778fe49eb
+      internalID: 1867666344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_6
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 2807
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5023c16ffdc69e44f998d916dab2b07d
+      internalID: 366868328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_7
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 2807
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba55aa84f1e0e484da008e1091acc693
+      internalID: 64013984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_8
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 2807
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fecd2e47114834f42bfb9ce13567e794
+      internalID: 970511371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_9
+      rect:
+        serializedVersion: 2
+        x: 3200
+        y: 2807
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea1761767ddd10144b996c5a9e448aba
+      internalID: -2141172340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2406
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67a093a660863ac47b2a65bcb31e1203
+      internalID: -1856556072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_11
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 2406
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 969c9bb62132c404aa9b29bbec1e6573
+      internalID: -1410393805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_12
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 2406
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4cb7e6b59f03cc4297e74ae0e905a69
+      internalID: 1246341745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_13
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 2406
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3f0c715dfc84d842b82e139dcc4f998
+      internalID: -1020215879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_14
+      rect:
+        serializedVersion: 2
+        x: 3200
+        y: 2406
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f67eaafddea744a49956c38fe70075eb
+      internalID: -721212451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2005
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dce90c0ca7f464441b9e1ef3715c4217
+      internalID: 470273945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_16
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 2005
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5ecc7d277deda542ba6c176f443d421
+      internalID: -84857978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_17
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 2005
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69546521f7e99864eb37e93108788103
+      internalID: 1069122359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_18
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 2005
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78cc9aec7fa87a040ae4767b9b0912ad
+      internalID: -956306731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_19
+      rect:
+        serializedVersion: 2
+        x: 3200
+        y: 2005
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59fab7b9eeba79d4c93f1c39f51209ec
+      internalID: -1793842948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1604
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a973db894ff0cc44932fe47b04c156c
+      internalID: -214346810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_21
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 1604
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55609006806ee4848b1e5260c64d6bb5
+      internalID: -1510849291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_22
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 1604
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 057737dc4fdff9d40b0c1d4c6087422d
+      internalID: 346560210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_23
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 1604
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3081c9d11c92f2148a8ef82dc4f68131
+      internalID: -733674110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_24
+      rect:
+        serializedVersion: 2
+        x: 3200
+        y: 1604
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 928be8d10c56bb44194691af648454d9
+      internalID: 1303457798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1203
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38d66b8fb1125e24492e5e91838dd04b
+      internalID: -932216960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_26
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 1203
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6faabc82d0d480b42829979a0137419f
+      internalID: 678179649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_27
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 1203
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1c16f081376142499127d3b33ef57c5
+      internalID: 213457683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_28
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 1203
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddeef9a1ee4b41547a80c0c9d6544b7b
+      internalID: 1701000881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_29
+      rect:
+        serializedVersion: 2
+        x: 3200
+        y: 1203
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 992f37024052234489a4c0f928cde78a
+      internalID: -539661485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 802
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76d97b30ed82c05478519253bd4a1f2a
+      internalID: -1174119627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_31
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 802
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d04ec691a77a16b41807cc237b3479df
+      internalID: 162507017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_32
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 802
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4049b11a7dfb8514eb580968c829b8a3
+      internalID: 386445417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_33
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 802
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 019fce7ecc32f1e48ad279fe4884c3f4
+      internalID: -609004688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_34
+      rect:
+        serializedVersion: 2
+        x: 3200
+        y: 802
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab6cb667d73bc5c42923ea335bcc172d
+      internalID: -673860952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_35
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 401
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c330f31b07da574f9f69f2509886d62
+      internalID: -1662025368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_36
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 401
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0ef304db6fbcab40bb9120f6f12de21
+      internalID: -1171098921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_37
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 401
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d23f18ba9e298dc40b3521797424f042
+      internalID: 441450135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_38
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 401
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbefc12478f31e342b5293c99c191fb7
+      internalID: 1114845933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_39
+      rect:
+        serializedVersion: 2
+        x: 3200
+        y: 401
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2778df4a536af443b505afcea1a3eb3
+      internalID: -599791657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Barracuda_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 800
+        height: 401
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c91a68e9b3712f44aaa5c132b5e57e9
+      internalID: 1439871067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 144df70f720d48643a7ecbfaae5110fb
     internalID: 0
     vertices: []
     indices: 
@@ -108,8 +1026,51 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
-    nameFileIdTable: {}
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":5.0,"y":9.0},"gridSpriteSize":{"x":800.0,"y":401.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Barracuda_0: -564814662061335941
+      Barracuda_1: 1513489156
+      Barracuda_10: -1856556072
+      Barracuda_11: -1410393805
+      Barracuda_12: 1246341745
+      Barracuda_13: -1020215879
+      Barracuda_14: -721212451
+      Barracuda_15: 470273945
+      Barracuda_16: -84857978
+      Barracuda_17: 1069122359
+      Barracuda_18: -956306731
+      Barracuda_19: -1793842948
+      Barracuda_2: 625912123
+      Barracuda_20: -214346810
+      Barracuda_21: -1510849291
+      Barracuda_22: 346560210
+      Barracuda_23: -733674110
+      Barracuda_24: 1303457798
+      Barracuda_25: -932216960
+      Barracuda_26: 678179649
+      Barracuda_27: 213457683
+      Barracuda_28: 1701000881
+      Barracuda_29: -539661485
+      Barracuda_3: -1945578823
+      Barracuda_30: -1174119627
+      Barracuda_31: 162507017
+      Barracuda_32: 386445417
+      Barracuda_33: -609004688
+      Barracuda_34: -673860952
+      Barracuda_35: -1662025368
+      Barracuda_36: -1171098921
+      Barracuda_37: 441450135
+      Barracuda_38: 1114845933
+      Barracuda_39: -599791657
+      Barracuda_4: 1496605408
+      Barracuda_40: 1439871067
+      Barracuda_5: 1867666344
+      Barracuda_6: 366868328
+      Barracuda_7: 64013984
+      Barracuda_8: 970511371
+      Barracuda_9: -2141172340
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

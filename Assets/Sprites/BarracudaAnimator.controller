@@ -47,7 +47,7 @@ AnimatorState:
   m_Tag: 
   m_SpeedParameter: 
   m_MirrorParameter: 
-  m_CycleOffsetParameter: 
+  m_CycleOffsetParameter: SwimSpeed
   m_TimeParameter: 
 --- !u!1107 &-442732699785239505
 AnimatorStateMachine:
