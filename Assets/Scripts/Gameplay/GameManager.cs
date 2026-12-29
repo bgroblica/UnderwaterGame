@@ -136,6 +136,13 @@ public class GameManager : NetworkBehaviour
     {
         victoryPanel.SetActive(state == MatchState.Victory);
         defeatPanel.SetActive(state == MatchState.Defeat);
+
+        if (MoneyCount.Instance != null)
+        {
+            MoneyCount.Instance.SetMoneyPanelVisible(
+                state == MatchState.Playing
+            );
+        }
     }
 
     private void UpdatePlayerAnimations(MatchState state)

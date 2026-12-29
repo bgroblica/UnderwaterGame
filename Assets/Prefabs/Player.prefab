@@ -224,7 +224,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlashlightAbility
   ShowTopMostFoldoutHeaderGroup: 1
-  itemData: {fileID: 11400000, guid: 29a0498c04a4a7f47b02d12a0a820762, type: 2}
   visibilitySource: {fileID: 1829014963930468399}
 --- !u!114 &1829014963930468399
 MonoBehaviour:
@@ -239,10 +238,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VisibilitySource
   shape: 1
-  radius: 6
-  coneAngle: 45
-  intensity: 0.6
-  edgeSoftness: 0.6
+  radius: 6.5
+  coneAngle: 50
+  intensity: 0.65
+  edgeSoftness: 0.65
   ownerOnly: 0
 --- !u!1 &1288381299047036907
 GameObject:
@@ -423,7 +422,7 @@ Transform:
   m_GameObject: {fileID: 1751567686648541200}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0.5, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -475,12 +474,12 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 1.5, y: 1.2}
-      - {x: 0.5, y: 0.5}
-      - {x: 0.5, y: -0.5}
-      - {x: 1.5, y: -1.2}
-      - {x: 2.2, y: -0.8}
-      - {x: 2.2, y: 0.8}
+    - - {x: 1, y: 1.2}
+      - {x: 0, y: 0.5}
+      - {x: 0, y: -0.5}
+      - {x: 1, y: -1.2}
+      - {x: 1.7, y: -0.8}
+      - {x: 1.7, y: 0.8}
   m_UseDelaunayMesh: 1
 --- !u!114 &5465326021504792736
 MonoBehaviour:
@@ -495,7 +494,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MacheteAbility
   ShowTopMostFoldoutHeaderGroup: 1
-  itemData: {fileID: 11400000, guid: 339cb7b6ed9d5374fae14e21ca551080, type: 2}
   animator: {fileID: 8995859582741200692}
   slashingArea: {fileID: 2901421582816998182}
   kelpLayer:
@@ -734,6 +732,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3c2ecb02c0dd1f41bcc66e8a349b269, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NametagFollow
+  player: {fileID: 0}
+  offset: {x: 0, y: -1.3, z: -3}
 --- !u!1 &3997784780959761938
 GameObject:
   m_ObjectHideFlags: 0
@@ -1215,15 +1215,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerEquipment
   ShowTopMostFoldoutHeaderGroup: 1
   animator: {fileID: 8995859582741200692}
-  availableItems:
-  - {fileID: 11400000, guid: 29a0498c04a4a7f47b02d12a0a820762, type: 2}
-  - {fileID: 11400000, guid: 339cb7b6ed9d5374fae14e21ca551080, type: 2}
   itemAbilities:
   - {fileID: 5465326021504792736}
   - {fileID: 7297825414334924996}
-  startingItems:
-  - {fileID: 11400000, guid: 29a0498c04a4a7f47b02d12a0a820762, type: 2}
-  - {fileID: 11400000, guid: 339cb7b6ed9d5374fae14e21ca551080, type: 2}
+  itemDatabase: {fileID: 11400000, guid: f36df92bffd009846ba596e4c5aab542, type: 2}
   useItemActionReference: {fileID: 8992045108800943667, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   dropDistance: 1.5
 --- !u!114 &5715178124972992850

@@ -5,15 +5,17 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D))]
 [RequireComponent(typeof(NetworkObject))]
 [RequireComponent(typeof(NetworkRigidbody2D))]
+[RequireComponent(typeof(DistanceJoint2D))]
 public class BigTreasure : NetworkBehaviour, IInteractable
 {
     private const ulong NoHolder = ulong.MaxValue;
 
     [Header("Movement")]
     [SerializeField] private float gravity = 0.3f;
-    [SerializeField] private float gravityDrag = 0.1f;
-    [SerializeField] private float speed = 1.5f;
-    [SerializeField] private float offsetY = -2.5f;
+    [SerializeField] private float jointGravity = 0.25f;
+    [SerializeField, Min(0.1f)] private float ropeLength = 3.5f;
+
+    private DistanceJoint2D dragJoint;
 
     [Header("Interaction")]
     [SerializeField] private float interactionDistance = 3f;
@@ -68,6 +70,9 @@ public class BigTreasure : NetworkBehaviour, IInteractable
         mr = GetComponent<MeshRenderer>();
         rb = GetComponent<Rigidbody2D>();
 
+        dragJoint = GetComponent<DistanceJoint2D>();
+        dragJoint.enabled = false;
+
         mr.material = defaultMaterial;
 
         holderClientId.OnValueChanged += OnHolderChanged;
@@ -106,6 +111,8 @@ public class BigTreasure : NetworkBehaviour, IInteractable
     {
         holderClientId.OnValueChanged -= OnHolderChanged;
 
+        DetachJoint();
+
         if (mr != null)
             mr.material = defaultMaterial;
     }
@@ -124,12 +131,50 @@ public class BigTreasure : NetworkBehaviour, IInteractable
             RequestToggleRpc(false);
         }
     }
+    private void AttachJoint(Rigidbody2D playerRb)
+    {
+        dragJoint.connectedBody = playerRb;
+        dragJoint.autoConfigureConnectedAnchor = false;
+        dragJoint.autoConfigureDistance = false;
+        dragJoint.anchor = Vector2.zero;
+        dragJoint.connectedAnchor = Vector2.zero;
+        dragJoint.distance = ropeLength;
+        dragJoint.maxDistanceOnly = true;
+        dragJoint.enableCollision = false;
+        dragJoint.enabled = true;
+    }
+
+    private void DetachJoint()
+    {
+        dragJoint.enabled = false;
+        dragJoint.connectedBody = null;
+    }
+    private void ReleaseTreasure()
+    {
+        if (holderClientId.Value == NoHolder)
+            return;
+
+        DetachJoint();
+
+        if (NetworkManager.ConnectedClients.TryGetValue(holderClientId.Value, out NetworkClient client))
+        {
+            if (client.PlayerObject != null)
+            {
+                PlayerEquipment equipment = client.PlayerObject.GetComponent<PlayerEquipment>();
+                equipment?.EndHeavyDrag();
+            }
+        }
+
+        holderClientId.Value = NoHolder;
+        rb.gravityScale = gravity;
+    }
 
     private bool IsOwnerOfInteraction()
     {
         return IsSpawned &&
                NetworkManager.Singleton != null;
     }
+
 
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
     private void RequestToggleRpc(bool wantsToGrab, RpcParams rpcParams = default)
@@ -154,80 +199,54 @@ public class BigTreasure : NetworkBehaviour, IInteractable
             if (holderClientId.Value != NoHolder)
                 return;
 
-            float distance = Vector2.Distance(transform.position, client.PlayerObject.transform.position);
-
+            float distance = Vector2.Distance(rb.position, client.PlayerObject.transform.position);
             if (distance > interactionDistance)
+                return;
+
+            Rigidbody2D playerRb = client.PlayerObject.GetComponent<Rigidbody2D>();
+            if (playerRb == null)
                 return;
 
             if (!equipment.TryBeginHeavyDrag())
                 return;
 
             holderClientId.Value = senderId;
-            rb.gravityScale = gravityDrag;
+            rb.gravityScale = jointGravity;
+            AttachJoint(playerRb);
         }
         else
         {
             if (holderClientId.Value != senderId)
                 return;
 
-            holderClientId.Value = NoHolder;
-            rb.gravityScale = gravity;
-
-            equipment.EndHeavyDrag();
+            ReleaseTreasure();
         }
     }
 
     private void FixedUpdate()
     {
-        if (!IsSpawned || !IsServer)
-            return;
-
-        if (GameManager.Instance == null)
+        if (!IsSpawned || !IsServer || GameManager.Instance == null)
             return;
 
         if (!GameManager.Instance.IsPlaying)
         {
             if (GameManager.Instance.State == MatchState.Victory || GameManager.Instance.State == MatchState.Defeat)
             {
-                if (holderClientId.Value != NoHolder)
-                {
-                    if (NetworkManager.ConnectedClients.TryGetValue(
-                            holderClientId.Value, out NetworkClient holder))
-                    {
-                        if (holder.PlayerObject != null)
-                        {
-                            PlayerEquipment equipment = holder.PlayerObject.GetComponent<PlayerEquipment>();
-
-                            if (equipment != null)
-                                equipment.EndHeavyDrag();
-                        }
-                    }
-                }
-
-                holderClientId.Value = NoHolder;
-
+                ReleaseTreasure();
                 rb.gravityScale = 0f;
                 rb.linearVelocity = Vector2.zero;
                 rb.angularVelocity = 0f;
             }
-
             return;
         }
 
         if (holderClientId.Value == NoHolder)
             return;
 
-        if (!NetworkManager.Singleton.ConnectedClients.TryGetValue(holderClientId.Value, out NetworkClient client))
-            return;
-
-        if (client.PlayerObject == null)
-            return;
-
-        Vector2 targetPosition = (Vector2)client.PlayerObject.transform.position + Vector2.up * offsetY;
-
-        Vector2 newPosition = Vector2.Lerp(rb.position, targetPosition, speed * Time.fixedDeltaTime);
-
-        rb.MovePosition(newPosition);
+        if (!NetworkManager.ConnectedClients.TryGetValue(holderClientId.Value, out NetworkClient client) || client.PlayerObject == null)
+        {
+            ReleaseTreasure();
+        }
     }
 
     public void OnEnter()

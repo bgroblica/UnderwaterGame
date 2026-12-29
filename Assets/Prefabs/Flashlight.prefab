@@ -120,7 +120,7 @@ MonoBehaviour:
   Ownership: 1
   AlwaysReplicateAsRoot: 0
   SynchronizeTransform: 1
-  m_InScenePlaced: 1
+  m_InScenePlaced: 0
   ActiveSceneSynchronization: 0
   SceneMigrationSynchronization: 0
   SpawnWithObservers: 1
@@ -141,7 +141,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WorldItem
   ShowTopMostFoldoutHeaderGroup: 1
-  itemData: {fileID: 11400000, guid: 29a0498c04a4a7f47b02d12a0a820762, type: 2}
+  itemData: {fileID: 11400000, guid: eec3039a09a40a14a8463647fc682709, type: 2}
   interactionDistance: 3
   serverDistanceTolerance: 0.5
   defaultMaterial: {fileID: 2100000, guid: 1863ea874d6a11e49873def7bfcc8792, type: 2}

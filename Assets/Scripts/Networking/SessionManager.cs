@@ -8,9 +8,9 @@ using Unity.Netcode;
 
 public class SessionManager : MonoBehaviour
 {
+    [Header("Scene Settings")]
     [SerializeField] private string lobbySceneName;
-
-    [SerializeField] private string mapSceneName;
+    [SerializeField] private string[] gameSceneNames;
     public static SessionManager Instance { get; private set; }
 
     public static ISession CurrentSession { get; private set; }
@@ -20,6 +20,8 @@ public class SessionManager : MonoBehaviour
     private bool isReturningToLobby = false;
 
     private float nextReturnAttempt = 0f;
+
+    public const string SelectedMapKey = "selectedMapId";
 
     private void Awake()
     {
@@ -33,9 +35,23 @@ public class SessionManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
+    private bool IsGameScene(string sceneName)
+    {
+        if (gameSceneNames == null)
+            return false;
+
+        foreach (string gameSceneName in gameSceneNames)
+        {
+            if (!string.IsNullOrWhiteSpace(gameSceneName) && sceneName == gameSceneName)
+                return true;
+        }
+
+        return false;
+    }
+
     private void Update()
     {
-        if (SceneManager.GetActiveScene().name != mapSceneName)
+        if (!IsGameScene(SceneManager.GetActiveScene().name))
         {
             isReturningToLobby = false;
             return;
@@ -60,39 +76,7 @@ public class SessionManager : MonoBehaviour
         ReturnToLobby();
     }
 
-    private async void ReturnToLobby()
-    {
-        var session = CurrentSession;
 
-        try
-        {
-            session.CurrentPlayer.SetProperty("isReady", new PlayerProperty(visibility: VisibilityPropertyOptions.Member, value: "false"));
-
-            await session.SaveCurrentPlayerDataAsync();
-
-            await session.RefreshAsync();
-
-            Debug.Log("Local ready state reset.");
-        }
-        catch (Exception e)
-        {
-            Debug.LogError("Failed to reset player data: " + e);
-
-            nextReturnAttempt = Time.realtimeSinceStartup + 3f;
-            isReturningToLobby = false;
-
-            return;
-        }
-
-        if (CurrentSession != session)
-            return;
-
-        Debug.Log("Returning to existing lobby.");
-
-        Time.timeScale = 1f;
-
-        SceneManager.LoadScene("lobbySceneName");
-    }
 
     public async Task<bool> CreateSessionAsync(string lobbyName)
     {
@@ -121,6 +105,8 @@ public class SessionManager : MonoBehaviour
 
         try
         {
+            await LoadingScreenManager.Instance.ShowLoadingScreenAsync();
+
             SessionOptions options = new SessionOptions
             {
                 Name = lobbyName.Trim(),
@@ -133,24 +119,34 @@ public class SessionManager : MonoBehaviour
                 {
                     {
                         LobbyBank.MoneyKey, new SessionProperty(value: "0", visibility: VisibilityPropertyOptions.Member)
+                    },
+                    {
+                        SelectedMapKey, new SessionProperty(value: "0", visibility: VisibilityPropertyOptions.Member)
+                    },
+                    {
+                        LobbyBank.UnlockedItemsKey, new SessionProperty(value: "", visibility: VisibilityPropertyOptions.Member)
                     }
                 },
             };
 
-            CurrentSession = await MultiplayerService.Instance.CreateSessionAsync(options);
+            SetCurrentSession(await MultiplayerService.Instance.CreateSessionAsync(options));
+
 
             Debug.Log("Session created successfully!");
             Debug.Log("Session ID: " + CurrentSession.Id);
             Debug.Log("Session name: " + CurrentSession.Name);
             Debug.Log("Player name: " + PlayerProfile.PlayerName);
 
-            SceneManager.LoadScene(lobbySceneName);
+            SceneTransitionManager.Instance.LoadSceneWhileLoading(lobbySceneName);
 
             return true;
         }
         catch (Exception e)
         {
             Debug.LogError("Failed to create session: " + e);
+
+            if (LoadingScreenManager.Instance != null)
+                LoadingScreenManager.Instance.StartFade(null);
 
             return false;
         }
@@ -159,7 +155,6 @@ public class SessionManager : MonoBehaviour
             isCreatingSession = false;
         }
     }
-
     public static Dictionary<string, PlayerProperty>BuildLocalPlayerProperties(bool isHost)
     {
         if (!PlayerProfile.HasName)
@@ -189,14 +184,50 @@ public class SessionManager : MonoBehaviour
         }
         };
     }
-
-
     public static void SetCurrentSession(ISession session)
     {
         CurrentSession = session;
     }
 
+    private async void ReturnToLobby()
+    {
+        var session = CurrentSession;
 
+        if (session == null)
+        {
+            isReturningToLobby = false;
+            return;
+        }
+
+        try
+        {
+            session.CurrentPlayer.SetProperty("isReady", new PlayerProperty(visibility: VisibilityPropertyOptions.Member, value: "false"));
+
+            await session.SaveCurrentPlayerDataAsync();
+
+            await session.RefreshAsync();
+
+            Debug.Log("Local ready state reset.");
+        }
+        catch (Exception e)
+        {
+            Debug.LogError("Failed to reset player data: " + e);
+
+            nextReturnAttempt = Time.realtimeSinceStartup + 3f;
+            isReturningToLobby = false;
+
+            return;
+        }
+
+        if (CurrentSession != session)
+            return;
+
+        Debug.Log("Returning to existing lobby.");
+
+        Time.timeScale = 1f;
+
+        SceneTransitionManager.Instance.LoadScene(lobbySceneName);
+    }
     public static async Task LeaveCurrentSessionAsync()
     {
         if (CurrentSession == null)
@@ -226,7 +257,7 @@ public class SessionManager : MonoBehaviour
                 Debug.Log("Successfully left the session!");
             }
 
-            CurrentSession = null;
+            SetCurrentSession(null);
         }
         catch (Exception e)
         {
@@ -283,9 +314,8 @@ public class SessionManager : MonoBehaviour
             isStoppingMatchNetwork = false;
         }
     }
-
     public static void ClearCurrentSession()
     {
-        CurrentSession = null;
+        SetCurrentSession(null);
     }
 }

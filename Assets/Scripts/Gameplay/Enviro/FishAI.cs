@@ -52,6 +52,7 @@ public class FishAi : NetworkBehaviour
     [SerializeField] private float fishFleeAcceleration = 35f;
     [SerializeField] private float fleeDuration = 5f;
     [SerializeField] private float rotationFleeSpeed = 480f;
+    [SerializeField, Min(0.1f)] private float escapeSampleDistance = 5f;
 
     [Header("Animation")]
     [SerializeField] private Animator animator;
@@ -659,6 +660,11 @@ public class FishAi : NetworkBehaviour
 
     private void Flee()
     {
+        if (Time.frameCount % 30 == 0)
+        {
+            Debug.Log($"{name}: State={State}, HasPath={agent.hasPath}, PathPending={agent.pathPending}, PathStatus={agent.pathStatus}, Velocity={agent.velocity.magnitude}, Speed={agent.speed}, IsStopped={agent.isStopped}");
+        }
+
         bool reachedDestination = false;
 
         if (patrolPoints != null && patrolPoints.Length > 0 && patrolPoints[targetPoint] != null)
@@ -689,8 +695,14 @@ public class FishAi : NetworkBehaviour
         float furthestDistance = -1f;
         int escapePoint = -1;
 
+        Vector3 escapePosition = Vector3.zero;
+
         NavMeshPath path = new NavMeshPath();
-        NavMeshPath bestPath = new NavMeshPath();
+
+        NavMeshQueryFilter filter = new NavMeshQueryFilter();
+
+        filter.agentTypeID = agent.agentTypeID;
+        filter.areaMask = agent.areaMask;
 
         for (int i = 0; i < patrolPoints.Length; i++)
         {
@@ -699,31 +711,49 @@ public class FishAi : NetworkBehaviour
             if (waypoint == null)
                 continue;
 
-            float distance = Vector2.Distance(attackerPosition, waypoint.position);
+            if (!NavMesh.SamplePosition(waypoint.position, out NavMeshHit hit, escapeSampleDistance, filter))
+            {
+                Debug.LogWarning($"{name}: Waypoint {i} is not near the NavMesh.");
+                continue;
+            }
 
-            if (distance <= furthestDistance)
+            float distanceFromAttacker = Vector2.Distance(attackerPosition, hit.position);
+            float distanceFromFish = Vector2.Distance(transform.position, hit.position);
+
+            if (distanceFromFish <= agent.stoppingDistance + 0.1f)
                 continue;
 
-            if (!agent.CalculatePath(waypoint.position, path))
+            if (distanceFromAttacker <= furthestDistance)
                 continue;
+
+            if (!agent.CalculatePath(hit.position, path))
+            {
+                Debug.LogWarning($"{name}: Cannot calculate path to waypoint {i}.");
+                continue;
+            }
 
             if (path.status != NavMeshPathStatus.PathComplete)
+            {
+                Debug.LogWarning($"{name}: Waypoint {i} has path status {path.status}.");
                 continue;
+            }
 
-            furthestDistance = distance;
+            furthestDistance = distanceFromAttacker;
             escapePoint = i;
-
-            NavMeshPath temporaryPath = bestPath;
-            bestPath = path;
-            path = temporaryPath;
+            escapePosition = hit.position;
         }
 
         if (escapePoint == -1)
+        {
+            Debug.LogWarning($"{name}: No valid escape waypoint found!");
             return;
+        }
 
         targetPoint = escapePoint;
 
-        agent.SetPath(bestPath);
+        bool destinationSet = agent.SetDestination(escapePosition);
+
+        Debug.Log($"{name}: Fleeing towards waypoint {targetPoint}, DestinationSet={destinationSet}");
     }
 
     #endregion

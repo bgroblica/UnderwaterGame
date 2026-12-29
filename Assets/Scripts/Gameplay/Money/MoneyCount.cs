@@ -39,7 +39,7 @@ public class MoneyCount : NetworkBehaviour
 
         moneyAmount.OnValueChanged += OnMoneyChanged;
 
-        moneyPanel.SetActive(true);
+        SetMoneyPanelVisible(GameManager.Instance != null && GameManager.Instance.IsPlaying);
 
         UpdateMoneyUI();
     }
@@ -108,5 +108,10 @@ public class MoneyCount : NetworkBehaviour
     private void UpdateMoneyUI()
     {
         amountText.text = $"{moneyAmount.Value}";
+    }
+
+    public void SetMoneyPanelVisible(bool visible)
+    {
+        moneyPanel.SetActive(visible);
     }
 }

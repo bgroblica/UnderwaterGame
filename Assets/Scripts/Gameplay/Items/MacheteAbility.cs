@@ -11,15 +11,38 @@ public class MacheteAbility : ItemAbility
     [SerializeField] private LayerMask obstructionLayer;
     [SerializeField] private LayerMask fishLayer;
 
+    private MacheteData macheteData;
+    private Vector3 originalScale;
+
     private static readonly int SlashHash = Animator.StringToHash("Slash");
 
     private readonly List<Collider2D> hitResults = new List<Collider2D>();
 
     private readonly HashSet<FishAi> hitFish = new HashSet<FishAi>();
 
+    private void Awake()
+    {
+        if (slashingArea != null)
+            originalScale = slashingArea.transform.localScale;
+    }
+
+    public override bool SupportsItem(ItemData item)
+    {
+        return item is MacheteData;
+    }
+
+    public override void Configure(ItemData item)
+    {
+        macheteData = item as MacheteData;
+
+        if (macheteData == null || slashingArea == null)
+            return;
+
+        slashingArea.transform.localScale = originalScale * macheteData.SlashRangeMultiplier;
+    }
     public override void Use()
     {
-        if (!IsServer || !IsSpawned)
+        if (!IsServer || !IsSpawned || macheteData == null)
             return;
 
         if (slashingArea == null || !slashingArea.enabled)
@@ -30,9 +53,7 @@ public class MacheteAbility : ItemAbility
         Physics2D.SyncTransforms();
 
         ContactFilter2D filter = new ContactFilter2D();
-
         filter.SetLayerMask(kelpLayer | obstructionLayer | fishLayer);
-
         filter.useTriggers = true;
 
         hitResults.Clear();
@@ -44,20 +65,14 @@ public class MacheteAbility : ItemAbility
         {
             int hitLayer = hit.gameObject.layer;
 
-            if (IsInLayerMask(hitLayer, kelpLayer))
-            {
+            if (macheteData.CanCutKelp && IsInLayerMask(hitLayer, kelpLayer))
                 CutKelp(hit);
-            }
 
-            if (IsInLayerMask(hitLayer, obstructionLayer))
-            {
+            if (macheteData.CanClearObstructions && IsInLayerMask(hitLayer, obstructionLayer))
                 ClearObject(hit);
-            }
 
-            if (IsInLayerMask(hitLayer, fishLayer))
-            {
+            if (macheteData.CanScareFish && IsInLayerMask(hitLayer, fishLayer))
                 ScareFish(hit);
-            }
         }
     }
 

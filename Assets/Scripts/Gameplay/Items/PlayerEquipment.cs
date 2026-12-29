@@ -13,14 +13,11 @@ public class PlayerEquipment : NetworkBehaviour
     private static readonly int DraggingHash = Animator.StringToHash("Dragging");
     public bool HasSubmittedStartingItem => hasSubmittedStartingItem;
 
-    [Header("Available Items")]
-    [SerializeField] private ItemData[] availableItems;
-
     [Header("Item Abilities")]
     [SerializeField] private ItemAbility[] itemAbilities;
 
-    [Header("Allowed Starting Equipment")]
-    [SerializeField] private ItemData[] startingItems;
+    [Header("Item Database")]
+    [SerializeField] private ItemDatabase itemDatabase;
 
     private int startingItemId;
     private bool hasSubmittedStartingItem;
@@ -58,6 +55,7 @@ public class PlayerEquipment : NetworkBehaviour
         equippedItemId.OnValueChanged += OnEquipmentChanged;
         isDraggingHeavy.OnValueChanged += OnDraggingChanged;
 
+        GetItemAbility(CurrentItem)?.Configure(CurrentItem);
         UpdateEquippedVisual();
 
         if (IsOwner && useItemActionReference != null)
@@ -104,16 +102,7 @@ public class PlayerEquipment : NetworkBehaviour
 
     private ItemData GetItemData(int id)
     {
-        if (id == 0)
-            return null;
-
-        foreach (ItemData item in availableItems)
-        {
-            if (item != null && item.ItemId == id)
-                return item;
-        }
-
-        return null;
+        return itemDatabase.GetItem(id);
     }
 
     private void SubmitStartingItem()
@@ -141,24 +130,17 @@ public class PlayerEquipment : NetworkBehaviour
         if (itemId == 0)
             return;
 
-        foreach (ItemData item in startingItems)
+        ItemData item = GetItemData(itemId);
+
+        if (!LobbyBank.IsItemUnlocked(item))
         {
-            if (item == null || item.ItemId != itemId)
-                continue;
-
-            if (GetItemData(itemId) != item)
-                continue;
-
-            startingItemId = itemId;
-
-            Debug.Log($"Starting item registered for player " + $"{OwnerClientId}: {item.ItemName}");
-
+            Debug.LogWarning($"Invalid starting item requested: {itemId}");
             return;
         }
 
-        Debug.LogWarning(
-            $"Invalid starting item requested: {itemId}"
-        );
+        startingItemId = itemId;
+
+        Debug.Log($"Starting item registered for player {OwnerClientId}: {item.ItemName}");
     }
 
     public void ApplyStartingItem()
@@ -179,7 +161,7 @@ public class PlayerEquipment : NetworkBehaviour
 
         ItemData item = GetItemData(startingItemId);
 
-        if (item == null)
+        if (!LobbyBank.IsItemUnlocked(item))
             return;
 
         if (TryEquipItem(item))
@@ -238,15 +220,16 @@ public class PlayerEquipment : NetworkBehaviour
 
     private void OnEquipmentChanged(int previous, int current)
     {
+        ItemAbility previousAbility = GetItemAbility(GetItemData(previous));
+        ItemAbility currentAbility = GetItemAbility(GetItemData(current));
+
         if (IsServer)
-        {
-            ItemAbility previousAbility = GetItemAbility(GetItemData(previous));
-
-            ItemAbility currentAbility = GetItemAbility(GetItemData(current));
-
             previousAbility?.OnUnequip();
+
+        currentAbility?.Configure(GetItemData(current));
+
+        if (IsServer)
             currentAbility?.OnEquip();
-        }
 
         UpdateEquippedVisual();
         RefreshEquipmentUI();
@@ -268,7 +251,9 @@ public class PlayerEquipment : NetworkBehaviour
         if (animator == null)
             return;
 
-        animator.SetInteger(ItemStateHash, equippedItemId.Value);
+        ItemData item = CurrentItem;
+
+        animator.SetInteger(ItemStateHash, item != null ? item.AnimationId : 0);
         animator.SetBool(DraggingHash, isDraggingHeavy.Value);
     }
 
@@ -367,7 +352,7 @@ public class PlayerEquipment : NetworkBehaviour
 
         foreach (ItemAbility ability in itemAbilities)
         {
-            if (ability != null && ability.Data == item)
+            if (ability != null && ability.SupportsItem(item))
                 return ability;
         }
 

@@ -9,14 +9,20 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fa2728a4c7084644886e5ff3996048ce, type: 3}
-  m_Name: Machete
-  m_EditorClassIdentifier: Assembly-CSharp::ItemData
-  itemId: 1
-  itemName: Machete
-  description: Sharp machete used for clearing the way from any dangers and hindrance.
+  m_Script: {fileID: 11500000, guid: 0e50f1b1695ae484e8c3e149cbe32928, type: 3}
+  m_Name: Machetev1
+  m_EditorClassIdentifier: Assembly-CSharp::MacheteData
+  itemId: 100
+  itemName: Old Machete
+  description: Old and heavy but still sharp can be used to clear way of obstacles
+    and scare away any fish.
   icon: {fileID: -4176768831953017657, guid: 80e8f974bd64749468ab90f079dac0a9, type: 3}
   worldPrefab: {fileID: 2581918738956258170, guid: 227bc9f2f99b9e04c9224d908ff2819a, type: 3}
-  equippedSprite: {fileID: -4176768831953017657, guid: 80e8f974bd64749468ab90f079dac0a9, type: 3}
+  animationId: 1
   isUsable: 1
   useCooldown: 1.8
+  price: 0
+  slashRangeMultiplier: 1
+  canCutKelp: 1
+  canClearObstructions: 1
+  canScareFish: 1

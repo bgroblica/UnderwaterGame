@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e02fbb77a82f50469723ab851787f6f, type: 3}
+  m_Name: SunkenShip
+  m_EditorClassIdentifier: Assembly-CSharp::MapData
+  mapId: 2
+  mapName: Sunken Ship
+  sceneName: SunkenShip
+  preview: {fileID: -564814662061335941, guid: 70425614e217d284dad89cb02ed396f7, type: 3}
+  description: A ship with great treasure should be located around these parts of
+    ocean. It's treasures should be scattered somewhere in the depths so bring a
+    flashlight!

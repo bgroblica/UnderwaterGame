@@ -23,6 +23,10 @@ public class FlashlightAbility : ItemAbility
 
         UpdateVisibility(false);
     }
+    public override bool SupportsItem(ItemData item)
+    {
+        return item is FlashlightData;
+    }
 
     public override void Use()
     {
