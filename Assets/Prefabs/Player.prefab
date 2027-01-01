@@ -978,7 +978,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6671277770658785275}
-  - component: {fileID: 2890730537483894340}
+  - component: {fileID: 6361359128058696447}
   m_Layer: 12
   m_Name: Collider
   m_TagString: Untagged
@@ -1001,8 +1001,8 @@ Transform:
   m_Children: []
   m_Father: {fileID: 4592314784667699193}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!70 &2890730537483894340
-CapsuleCollider2D:
+--- !u!58 &6361359128058696447
+CircleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -1036,8 +1036,7 @@ CapsuleCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_Size: {x: 1.4, y: 1.4}
-  m_Direction: 1
+  m_Radius: 0.7
 --- !u!1 &6855239800440906090
 GameObject:
   m_ObjectHideFlags: 0
@@ -1175,6 +1174,7 @@ MonoBehaviour:
   cameraPlayer: {fileID: 8821029889984625787}
   animator: {fileID: 8995859582741200692}
   spriteRenderer: {fileID: 225457854134869868}
+  bodyCollider: {fileID: 6361359128058696447}
   knockbackStrength: 6
   knockbackDeceleration: 30
 --- !u!114 &6052124194622153476

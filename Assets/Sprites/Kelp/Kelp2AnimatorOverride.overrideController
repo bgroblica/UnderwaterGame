@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Kelp2AnimatorOverride
+  m_Controller: {fileID: 9100000, guid: 39405b546e8bfeb498dd1a9158cbe653, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 5fe26454e8f1aaa4091c2e2c698c76df, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 95c2e308047c405428fb9ec5f18a47d5, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 0f727348a92ede445922a1a2673c0faf, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: d417a3c5446616a4bb16eea014e50c7f, type: 2}

@@ -21,6 +21,7 @@ public class PlayerMovement : NetworkBehaviour
     [SerializeField] private Camera cameraPlayer;
     [SerializeField] private Animator animator;
     [SerializeField] private SpriteRenderer spriteRenderer;
+    [SerializeField] private CircleCollider2D bodyCollider;
 
     private static readonly int SwimSpeedHash = Animator.StringToHash("SwimSpeed");
     private static readonly int DrowningHash = Animator.StringToHash("Drowning");
@@ -406,7 +407,10 @@ public class PlayerMovement : NetworkBehaviour
         {
             Kelp kelp = collider.GetComponent<Kelp>();
 
-            if (kelp == null || !kelp.isActiveAndEnabled)
+            if (kelp == null || !kelp.isActiveAndEnabled || kelp.IsCut)
+                continue;
+
+            if (bodyCollider == null || !bodyCollider.Distance(collider).isOverlapped)
                 continue;
 
             kelpMultiplier = Mathf.Min(kelpMultiplier, kelp.SpeedMultiplier);

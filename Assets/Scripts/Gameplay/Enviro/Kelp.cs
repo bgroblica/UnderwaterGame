@@ -6,36 +6,41 @@ using Unity.Netcode;
 public class Kelp : NetworkBehaviour
 {
     [Header("Movement Modifier")]
-    [SerializeField, Range(0.1f, 1f)]
-    private float speedMultiplier = 0.7f;
+    [SerializeField, Range(0.1f, 1f)] private float speedMultiplier = 0.7f;
+
+    [Header("Animation")]
+    [SerializeField] private Animator animator;
+    [SerializeField] private bool randomAnimationOffset = true;
 
     [Header("Visuals")]
-    [SerializeField] private GameObject normalVisual;
-    [SerializeField] private GameObject cutVisual;
+    [SerializeField] private SpriteRenderer spriteRenderer;
+    [SerializeField] private bool mirrorSprite = false;
 
-    private PolygonCollider2D kelpCollider;
+    private NetworkVariable<bool> isCut = new(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
-    private NetworkVariable<bool> isCut = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+    private static readonly int IsCutHash = Animator.StringToHash("IsCut");
 
-    public float SpeedMultiplier => speedMultiplier;
+    public float SpeedMultiplier => IsCut ? 1f : speedMultiplier;
 
     public bool IsCut => isCut.Value;
 
-    private void Awake()
-    {
-        kelpCollider = GetComponent<PolygonCollider2D>();
-    }
-
     public override void OnNetworkSpawn()
     {
-        isCut.OnValueChanged += OnCutStateChanged;
+        isCut.OnValueChanged += OnCutChanged;
 
-        UpdateKelpState(isCut.Value);
+        animator.SetBool(IsCutHash, IsCut);
+
+        if (randomAnimationOffset && !IsCut)
+        {
+            animator.Play("Kelp1_Idle", 0, Random.Range(0f, 1f));
+        }
+
+        ApplySpriteMirror();
     }
 
     public override void OnNetworkDespawn()
     {
-        isCut.OnValueChanged -= OnCutStateChanged;
+        isCut.OnValueChanged -= OnCutChanged;
     }
 
     public void Cut()
@@ -49,16 +54,19 @@ public class Kelp : NetworkBehaviour
         isCut.Value = true;
     }
 
-    private void OnCutStateChanged(bool previous, bool current)
+    private void OnValidate()
     {
-        UpdateKelpState(current);
+        ApplySpriteMirror();
     }
 
-    private void UpdateKelpState(bool cut)
+    private void ApplySpriteMirror()
     {
-        kelpCollider.enabled = !cut;
+        if (spriteRenderer != null)
+            spriteRenderer.flipX = mirrorSprite;
+    }
 
-        normalVisual.SetActive(!cut);
-        cutVisual.SetActive(cut);
+    private void OnCutChanged(bool previous, bool current)
+    {
+        animator.SetBool(IsCutHash, current);
     }
 }
