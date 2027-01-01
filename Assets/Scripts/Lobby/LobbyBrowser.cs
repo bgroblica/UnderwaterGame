@@ -1,10 +1,7 @@
-
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using Unity.Services.Multiplayer;
 using System;
 using System.Collections.Generic;
-using System.Threading.Tasks;
 using TMPro;
 
 public class LobbyBrowser : MonoBehaviour
@@ -104,11 +101,12 @@ public class LobbyBrowser : MonoBehaviour
         }
 
         isJoining = true;
-
         statusText.text = "Joining game...";
 
         try
         {
+            await LoadingScreenManager.Instance.ShowLoadingScreenAsync();
+
             JoinSessionOptions options = new JoinSessionOptions
             {
                 PlayerProperties = SessionManager.BuildLocalPlayerProperties(false)
@@ -120,13 +118,16 @@ public class LobbyBrowser : MonoBehaviour
 
             Debug.Log("Successfully joined session: " + joinedSession.Name);
 
-            SceneManager.LoadScene(lobbyScene);
+            SceneTransitionManager.Instance.LoadSceneWhileLoading(lobbyScene);
         }
         catch (Exception e)
         {
             statusText.text = "Failed to join game.";
 
             Debug.LogError("Failed to join session: " + e);
+
+            if (LoadingScreenManager.Instance != null)
+                LoadingScreenManager.Instance.StartFade(null);
         }
         finally
         {

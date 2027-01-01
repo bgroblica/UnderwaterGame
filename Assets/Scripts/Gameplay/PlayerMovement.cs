@@ -1,9 +1,8 @@
-
-using System;
 using System.Collections.Generic;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Unity.Netcode.Components;
 
 [RequireComponent(typeof(Rigidbody2D))]
 public class PlayerMovement : NetworkBehaviour
@@ -56,11 +55,15 @@ public class PlayerMovement : NetworkBehaviour
     private float currentSpeed;
     private bool isDragging = false;
 
+    private NetworkTransform networkTransform;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         rb.gravityScale = gravity;
         currentSpeed = swimSpeed;
+
+        networkTransform = GetComponent<NetworkTransform>();
 
         stamina = GetComponent<PlayerStamina>();
 
@@ -182,14 +185,12 @@ public class PlayerMovement : NetworkBehaviour
 
     public void AssignSpawnPosition(Vector3 position)
     {
-        if (!IsServer) return;
+        if (!IsServer)
+            return;
 
         initialSpawnPosition.Value = position;
 
-        if (IsOwner)
-            ApplySpawnPosition(position);
-
-        Debug.Log($"AssignSpawnPosition: Owner={OwnerClientId}, " +$"IsServer={IsServer}, Position={position}");
+        Debug.Log($"Assigned spawn position for player {OwnerClientId}: {position}");
     }
 
     private void OnSpawnPositionChanged(Vector3 previous, Vector3 current)
@@ -206,7 +207,7 @@ public class PlayerMovement : NetworkBehaviour
             return;
 
         rb.position = position;
-        transform.position = position;
+        networkTransform.Teleport(position, transform.rotation, transform.localScale);
 
         moveInput = Vector2.zero;
         keyboardInput = Vector2.zero;
@@ -248,6 +249,14 @@ public class PlayerMovement : NetworkBehaviour
     {
 
         return hasAppliedSpawn.Value;
+    }
+
+    public bool IsAtSpawnPosition()
+    {
+        if (initialSpawnPosition.Value.x == float.MinValue)
+            return false;
+
+        return Vector3.Distance(transform.position, initialSpawnPosition.Value) < 0.05f;
     }
 
     private void OnCanMoveChanged(bool previous, bool current)
@@ -486,4 +495,5 @@ public class PlayerMovement : NetworkBehaviour
 
         animator.SetBool(DrowningHash, drowning);
     }
+
 }

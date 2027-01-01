@@ -20,6 +20,8 @@ MonoBehaviour:
   animationId: 2
   isUsable: 1
   useCooldown: 0.2
+  useButtonSprite: {fileID: 2305325612827197986, guid: 4fa270b1355e9c544accade5782da57d, type: 3}
+  useButtonPressedSprite: {fileID: -6086617398046996761, guid: 4db477d05fba01542afaab00e14124e0, type: 3}
   price: 150
   radius: 6
   coneAngle: 45

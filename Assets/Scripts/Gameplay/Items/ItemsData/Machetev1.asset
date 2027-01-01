@@ -21,6 +21,8 @@ MonoBehaviour:
   animationId: 1
   isUsable: 1
   useCooldown: 1.8
+  useButtonSprite: {fileID: -3633816047014910205, guid: 258d74f04f6977442aa7cacecc5969b7, type: 3}
+  useButtonPressedSprite: {fileID: 2427372674649374244, guid: dc3b0b5f05de6204c9736e78c6b023e5, type: 3}
   price: 0
   slashRangeMultiplier: 1
   canCutKelp: 1

@@ -1,4 +1,3 @@
-using TMPro;
 using UnityEngine;
 using Unity.Netcode;
 
@@ -10,8 +9,11 @@ public class Timer : NetworkBehaviour
     [SerializeField] private float startingTime = 300f;
 
     [Header("UI")]
-    [SerializeField] private TextMeshProUGUI textTimer;
+    [SerializeField] private RectTransform timerArrow;
     [SerializeField] private GameObject timerPanel;
+
+    [SerializeField] private float startAngle = -70f;
+    [SerializeField] private float endAngle = 70f;
 
     private NetworkVariable<float> remainingTime = new(300f, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
@@ -113,11 +115,10 @@ public class Timer : NetworkBehaviour
 
     private void UpdateTimerUI()
     {
-        int totalSeconds = Mathf.CeilToInt(remainingTime.Value);
+        float progress = Mathf.Clamp01(remainingTime.Value / Mathf.Max(startingTime, 0.01f));
 
-        int minutes = totalSeconds / 60;
-        int seconds = totalSeconds % 60;
+        float angle = Mathf.Lerp(endAngle, startAngle, progress);
 
-        textTimer.text = $"{minutes:0}:{seconds:00}";
+        timerArrow.localRotation = Quaternion.Euler(0f, 0f, angle);
     }
 }
