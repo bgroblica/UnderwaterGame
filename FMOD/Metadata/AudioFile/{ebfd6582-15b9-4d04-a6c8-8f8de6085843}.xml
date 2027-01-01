@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{ebfd6582-15b9-4d04-a6c8-8f8de6085843}">
+		<property name="assetPath">
+			<value>UnderwaterMGame.wav</value>
+		</property>
+		<property name="isStreaming">
+			<value>true</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>64</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{58fefe99-5ffc-47b7-b583-d04961a0029b}</destination>
+		</relationship>
+	</object>
+</objects>

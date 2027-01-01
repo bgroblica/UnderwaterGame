@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{ae115934-34ba-4b10-a715-60f2e480c415}">
+		<property name="assetPath">
+			<value>dragon-studio-swimming-sounds-331502.mp3</value>
+		</property>
+		<property name="isStreaming">
+			<value>true</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>44.0999985</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>22.073469387755104</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{58fefe99-5ffc-47b7-b583-d04961a0029b}</destination>
+		</relationship>
+	</object>
+</objects>

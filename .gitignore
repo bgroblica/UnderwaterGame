@@ -104,3 +104,30 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+# FMOD Studio
+/FMOD/.cache/
+/FMOD/.user/
+/FMOD/.unsaved/
+/FMOD/.restore/
+
+# FMOD Unity Integration
+!/Assets/Plugins/FMOD/**/lib/*
+!/Assets/Gizmos/FMOD/*
+!/Assets/Editor Default Resources/FMOD/*
+
+# FMOD Unity Cache
+/Assets/Plugins/FMOD/Cache/*
+/Assets/Resources/FMOD/FMODStudioCache.asset
+/Assets/Resources/FMOD/FMODStudioCache.asset.meta
+
+# FMOD generated bank copies
+/Assets/StreamingAssets/**/*.bank
+/Assets/StreamingAssets/**/*.bank.meta
+
+# FMOD logs
+fmod_editor.log
+
+# Keep built FMOD banks
+!/FMOD/Build/
+!/FMOD/Build/**

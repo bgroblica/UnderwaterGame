@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{574ca028-e37f-4af0-867d-7c0ba8333fb0}">
+		<property name="assetPath">
+			<value>oxidvideos-rope-amp-leather-tension-449628.mp3</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>2</value>
+		</property>
+		<property name="length">
+			<value>1.6799999999999999</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{58fefe99-5ffc-47b7-b583-d04961a0029b}</destination>
+		</relationship>
+	</object>
+</objects>

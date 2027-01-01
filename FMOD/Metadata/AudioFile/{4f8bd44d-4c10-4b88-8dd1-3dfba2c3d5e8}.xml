@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<objects serializationModel="Studio.02.03.00">
+	<object class="AudioFile" id="{4f8bd44d-4c10-4b88-8dd1-3dfba2c3d5e8}">
+		<property name="assetPath">
+			<value>173420__lightyarn__flashlight_on.wav</value>
+		</property>
+		<property name="frequencyInKHz">
+			<value>48</value>
+		</property>
+		<property name="channelCount">
+			<value>1</value>
+		</property>
+		<property name="length">
+			<value>0.43616666666666665</value>
+		</property>
+		<relationship name="masterAssetFolder">
+			<destination>{58fefe99-5ffc-47b7-b583-d04961a0029b}</destination>
+		</relationship>
+	</object>
+</objects>
