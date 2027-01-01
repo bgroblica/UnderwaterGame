@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 57a701def348524438a80423d460f96d
+guid: 3dbbb9bb99af06840b673781cd5e91c3
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 6998435996926372526
-    second: UI_Interaction_Button_0
+      213: 4489720397090592251
+    second: UI_Interaction_Button 1_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: UI_Interaction_Button_0
+      name: UI_Interaction_Button 1_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 418
-        height: 386
+        width: 321
+        height: 324
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: eaa6a1cb5707f1160800000000000000
-      internalID: 6998435996926372526
+      spriteID: bf51961e9e0be4e30800000000000000
+      internalID: 4489720397090592251
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      UI_Interaction_Button_0: 6998435996926372526
+      UI_Interaction_Button 1_0: 4489720397090592251
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
