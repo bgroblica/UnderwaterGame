@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e50f1b1695ae484e8c3e149cbe32928, type: 3}
+  m_Name: Machetev2
+  m_EditorClassIdentifier: Assembly-CSharp::MacheteData
+  itemId: 101
+  itemName: Machete
+  description: Litgher and sharper it allows for faster and further swings.
+  icon: {fileID: -4176768831953017657, guid: 80e8f974bd64749468ab90f079dac0a9, type: 3}
+  worldPrefab: {fileID: 2581918738956258170, guid: 078a2a8ad00de474a80bf79bd3a0cfb6, type: 3}
+  animationId: 1
+  isUsable: 1
+  useCooldown: 1.15
+  price: 200
+  slashRangeMultiplier: 1.25
+  canCutKelp: 1
+  canClearObstructions: 1
+  canScareFish: 1

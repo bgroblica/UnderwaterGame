@@ -15,10 +15,16 @@ public class PlayerMovement : NetworkBehaviour
     [SerializeField] private float rotationSpeed = 3f;
     [SerializeField] private float gravity = 0.2f;
 
+
     [Header("References")]
     [SerializeField] private InputActionReference moveActionReference;
     [SerializeField] private InputActionReference sprintActionReference;
     [SerializeField] private Camera cameraPlayer;
+    [SerializeField] private Animator animator;
+    [SerializeField] private SpriteRenderer spriteRenderer;
+
+    private static readonly int SwimSpeedHash = Animator.StringToHash("SwimSpeed");
+    private static readonly int DrowningHash = Animator.StringToHash("Drowning");
 
     [Header("Knockback")]
     [SerializeField, Min(0f)] private float knockbackStrength = 6f;
@@ -34,6 +40,8 @@ public class PlayerMovement : NetworkBehaviour
     private NetworkVariable<bool> hasAppliedSpawn = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
 
     private NetworkVariable<bool> canMove = new NetworkVariable<bool>(false, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Server);
+
+    private NetworkVariable<float> swimAnimationSpeed = new NetworkVariable<float>(0f, NetworkVariableReadPermission.Everyone, NetworkVariableWritePermission.Owner);
 
     private HashSet<Collider2D> activeKelp = new HashSet<Collider2D>();
 
@@ -85,6 +93,10 @@ public class PlayerMovement : NetworkBehaviour
                 ApplySpawnPosition(initialSpawnPosition.Value);
             }
         }
+
+        swimAnimationSpeed.OnValueChanged += OnSwimAnimationSpeedChanged;
+
+        ApplySwimAnimationSpeed(swimAnimationSpeed.Value);
     }
 
     public override void OnNetworkDespawn()
@@ -97,6 +109,9 @@ public class PlayerMovement : NetworkBehaviour
             moveActionReference.action.Disable();
             sprintActionReference.action.Disable();
         }
+
+        swimAnimationSpeed.OnValueChanged -= OnSwimAnimationSpeedChanged;
+
     }
 
     private void FixedUpdate()
@@ -112,6 +127,8 @@ public class PlayerMovement : NetworkBehaviour
 
             knockbackVelocity = Vector2.zero;
 
+            UpdateSwimSpeedAnimation();
+
             return;
         }
 
@@ -126,14 +143,23 @@ public class PlayerMovement : NetworkBehaviour
             swimmingVelocity *= 0.25f;
         }
 
-        Vector2 finalVelocity =
-            swimmingVelocity + knockbackVelocity;
+        Vector2 finalVelocity = swimmingVelocity + knockbackVelocity;
 
         rb.MovePosition(rb.position + finalVelocity * Time.fixedDeltaTime);
 
         knockbackVelocity = Vector2.MoveTowards(knockbackVelocity, Vector2.zero, knockbackDeceleration * Time.fixedDeltaTime);
 
+        UpdateSwimSpeedAnimation();
+
         Rotate();
+    }
+
+    private void LateUpdate()
+    {
+        if (!IsSpawned || spriteRenderer == null)
+            return;
+
+        spriteRenderer.flipY = transform.right.x < 0f;
     }
 
     private void OnEnable()
@@ -418,5 +444,46 @@ public class PlayerMovement : NetworkBehaviour
         UpdateKelpMultiplier();
 
         currentSpeed *= kelpMultiplier;
+    }
+
+    private void UpdateSwimSpeedAnimation()
+    {
+        if (!IsSpawned || !IsOwner)
+            return;
+
+        float animationSpeed = 0f;
+
+        if (canMove.Value && moveInput.sqrMagnitude > 0.01f)
+        {
+            animationSpeed = (currentSpeed / Mathf.Max(swimSpeed, 0.01f)) * moveInput.magnitude;
+        }
+
+        animationSpeed = Mathf.Round(animationSpeed * 20f) / 20f;
+
+        if (!Mathf.Approximately(swimAnimationSpeed.Value, animationSpeed))
+        {
+            swimAnimationSpeed.Value = animationSpeed;
+        }
+    }
+
+    private void OnSwimAnimationSpeedChanged(float previous, float current)
+    {
+        ApplySwimAnimationSpeed(current);
+    }
+
+    private void ApplySwimAnimationSpeed(float animationSpeed)
+    {
+        if (animator == null)
+            return;
+
+        animator.SetFloat(SwimSpeedHash, animationSpeed);
+    }
+
+    public void SetDrowning(bool drowning)
+    {
+        if (animator == null)
+            return;
+
+        animator.SetBool(DrowningHash, drowning);
     }
 }

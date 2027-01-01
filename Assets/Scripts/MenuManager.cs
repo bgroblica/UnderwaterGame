@@ -87,9 +87,7 @@ public class MenuManager : MonoBehaviour
     {
         bool hasName = PlayerProfile.HasName;
 
-        playerNameDisplay.text = hasName
-            ? $"Player: {PlayerProfile.PlayerName}"
-            : "No name selected";
+        playerNameDisplay.text = hasName ? $"Player: {PlayerProfile.PlayerName}" : "No name selected";
 
         hostButton.interactable = hasName;
         joinButton.interactable = hasName;

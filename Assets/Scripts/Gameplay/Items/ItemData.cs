@@ -1,8 +1,6 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "NewItem", menuName = "Items/Item Data")]
-
-public class ItemData : ScriptableObject
+public abstract class ItemData : ScriptableObject
 {
     [Header("Identification")]
     [SerializeField] private int itemId;
@@ -14,19 +12,24 @@ public class ItemData : ScriptableObject
     [Header("Visuals")]
     [SerializeField] private Sprite icon;
     [SerializeField] private GameObject worldPrefab;
-    [SerializeField] private Sprite equippedSprite;
+    [SerializeField, Min(0)] private int animationId;
 
     [Header("Usage")]
     [SerializeField] private bool isUsable = true;
     [SerializeField] private float useCooldown = 1f;
 
+    [Header("Shop")]
+    [SerializeField, Min(0)] private int price = 0;
+
     public int ItemId => itemId;
     public string ItemName => itemName;
     public string Description => description;
+    public int Price => price;
+    public bool IsFree => price == 0;
 
     public Sprite Icon => icon;
     public GameObject WorldPrefab => worldPrefab;
-    public Sprite EquippedSprite => equippedSprite;
+    public int AnimationId => animationId;
 
     public bool IsUsable => isUsable;
     public float UseCooldown => useCooldown;

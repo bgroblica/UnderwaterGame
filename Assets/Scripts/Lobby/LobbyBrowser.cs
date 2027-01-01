@@ -14,6 +14,9 @@ public class LobbyBrowser : MonoBehaviour
     [SerializeField] private LobbyEntryUI lobbyEntryPrefab;
     [SerializeField] private TMP_Text statusText;
 
+    [Header("Scene Names")]
+    [SerializeField] private string lobbyScene;
+
     private readonly List<GameObject> lobbyEntries = new();
 
     private bool isRefreshing = false;
@@ -38,32 +41,21 @@ public class LobbyBrowser : MonoBehaviour
                 Count = 50
             };
 
-            QuerySessionsResults results =
-                await MultiplayerService.Instance.QuerySessionsAsync(options);
+            QuerySessionsResults results = await MultiplayerService.Instance.QuerySessionsAsync(options);
 
             int foundSessions = 0;
 
             foreach (var session in results.Sessions)
             {
-                // Don't display our own current session.
-                if (SessionManager.CurrentSession != null &&
-                    session.Id == SessionManager.CurrentSession.Id)
+                if (SessionManager.CurrentSession != null && session.Id == SessionManager.CurrentSession.Id)
                 {
                     continue;
                 }
 
-                LobbyEntryUI entry = Instantiate(
-                    lobbyEntryPrefab,
-                    contentParent
+                LobbyEntryUI entry = Instantiate(lobbyEntryPrefab, contentParent
                 );
 
-                entry.Setup(
-                    session.Id,
-                    session.Name,
-                    session.MaxPlayers - session.AvailableSlots,
-                    session.MaxPlayers,
-                    this
-                );
+                entry.Setup( session.Id, session.Name, session.MaxPlayers - session.AvailableSlots, session.MaxPlayers, this);
 
                 lobbyEntries.Add(entry.gameObject);
                 foundSessions++;
@@ -128,7 +120,7 @@ public class LobbyBrowser : MonoBehaviour
 
             Debug.Log("Successfully joined session: " + joinedSession.Name);
 
-            SceneManager.LoadScene("LobbyTesting");
+            SceneManager.LoadScene(lobbyScene);
         }
         catch (Exception e)
         {

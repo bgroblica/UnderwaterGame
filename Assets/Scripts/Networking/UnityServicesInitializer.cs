@@ -29,10 +29,8 @@ public class UnityServicesInitializer : MonoBehaviour
     {
         try
         {
-            // Initialize Unity Gaming Services
             await UnityServices.InitializeAsync();
 
-            // Authenticate anonymously
             if (!AuthenticationService.Instance.IsSignedIn)
             {
                 await AuthenticationService.Instance.SignInAnonymouslyAsync();

@@ -1,6 +1,7 @@
 using UnityEngine;
 using Unity.Services.Multiplayer;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using System;
 using TMPro;
 using UnityEngine.UI;
@@ -9,14 +10,20 @@ using Unity.Netcode;
 
 public class LobbyUIManager : MonoBehaviour
 {
+    [Header("Scene List")]
+    [SerializeField] private string menuScene;
+
     [Header("Player List")]
     [SerializeField] private Transform contentParent;
     [SerializeField] private LobbyPlayerEntryUI playerEntryPrefab;
     [SerializeField] private TMP_Text playerCountText;
 
-    [Header("Player Panels")]
+    [Header("Panels")]
     [SerializeField] private GameObject hostPanel;
     [SerializeField] private GameObject playerPanel;
+    [SerializeField] private GameObject mapSelectorPanel;
+    [SerializeField] private GameObject lobbyPanel;
+    [SerializeField] private GameObject shopPanel;
 
     [Header("Lobby Information")]
     [SerializeField] private TMP_Text lobbyNameText;
@@ -33,7 +40,7 @@ public class LobbyUIManager : MonoBehaviour
     [SerializeField] private Button startGameButton;
 
     [Header("Starting Equipment")]
-    [SerializeField] private ItemData[] startingItems;
+    [SerializeField] private ItemDatabase itemDatabase;
 
     [SerializeField] private Image selectedItemIcon;
     [SerializeField] private TMP_Text selectedItemName;
@@ -42,6 +49,19 @@ public class LobbyUIManager : MonoBehaviour
 
     [SerializeField] private Button previousItemButton;
     [SerializeField] private Button nextItemButton;
+
+    [Header("Map Selection")]
+    [SerializeField] private MapData[] availableMaps;
+    [SerializeField] private Image selectedMapPreview;
+    [SerializeField] private TMP_Text selectedMapName;
+    [SerializeField] private TMP_Text selectedMapDescription;
+    [SerializeField] private TMP_Text selectedMapCounter;
+    [SerializeField] private Button previousMapButton;
+    [SerializeField] private Button nextMapButton;
+
+
+    private int selectedMapIndex = 0;
+    private bool isSavingMap = false;
 
     private readonly List<ItemData> selectableItems = new();
 
@@ -53,7 +73,7 @@ public class LobbyUIManager : MonoBehaviour
     [Header("Ready Button Appearance")]
     [SerializeField] private Color readyButtonColor = new Color(0.75f, 0.25f, 0.25f);
     [SerializeField] private Color notReadyButtonColor = new Color(0.2f, 0.65f, 0.3f);
-    
+
     [SerializeField] private float readyButtonFontSize = 40f;
     [SerializeField] private float readyNotButtonFontSize = 50f;
 
@@ -63,19 +83,9 @@ public class LobbyUIManager : MonoBehaviour
     private bool isUpdatingReady = false;
     private bool isStartingGame = false;
 
-    private ItemData GetStartingItemData(int itemId)
-    {
-        if (itemId == 0)
-            return null;
+    public bool CanPurchaseEquipment => currentSession != null && currentSession.IsHost && !isStartingGame && !isSavingMap && !isUpdatingReady && !IsAnyPlayerReady() && !LobbyBank.IsPurchasing;
 
-        foreach (ItemData item in startingItems)
-        {
-            if (item != null && item.ItemId == itemId)
-                return item;
-        }
 
-        return null;
-    }
     private void Start()
     {
         currentSession = SessionManager.CurrentSession;
@@ -98,6 +108,7 @@ public class LobbyUIManager : MonoBehaviour
         }
 
         SetupStartingItems();
+        SetupMaps();
 
         UpdateReadyButtonText();
 
@@ -142,32 +153,54 @@ public class LobbyUIManager : MonoBehaviour
 
         return true;
     }
-
-    private void SetupStartingItems()
+    private bool IsAnyPlayerReady()
     {
-        selectableItems.Clear();
+        if (currentSession == null)
+            return false;
 
+        foreach (var player in currentSession.Players)
+        {
+            if (player.Properties.TryGetValue("isReady", out var property) && bool.TryParse(property.Value, out bool ready) && ready)
+                return true;
+        }
+
+        return false;
+    }
+
+
+    private ItemData GetStartingItemData(int itemId)
+    {
+        ItemData item = itemDatabase.GetItem(itemId);
+
+        return LobbyBank.IsItemUnlocked(item) ? item : null;
+    }
+    private void SetupStartingItems(bool preserveSelection = false)
+    {
+        int savedItemId = 0;
+
+        if (preserveSelection)
+        {
+            savedItemId = SelectedItemId;
+        }
+        else if (currentSession.CurrentPlayer.Properties.TryGetValue("startingItemId", out var itemProperty))
+        {
+            int.TryParse(itemProperty.Value, out savedItemId);
+        }
+
+        selectableItems.Clear();
         selectableItems.Add(null);
 
-        HashSet<int> registeredIds = new HashSet<int>();
+        HashSet<int> registeredIds = new();
 
-        foreach (ItemData item in startingItems)
+        foreach (ItemData item in itemDatabase.Items)
         {
-            if (item == null || item.ItemId == 0)
+            if (!LobbyBank.IsItemUnlocked(item))
                 continue;
 
             if (!registeredIds.Add(item.ItemId))
                 continue;
 
             selectableItems.Add(item);
-        }
-
-        int savedItemId = 0;
-
-        if (currentSession.CurrentPlayer.Properties.TryGetValue(
-            "startingItemId", out var itemProperty))
-        {
-            int.TryParse(itemProperty.Value, out savedItemId);
         }
 
         selectedItemIndex = 0;
@@ -189,7 +222,7 @@ public class LobbyUIManager : MonoBehaviour
     {
         Debug.Log("READY BUTTON CLICKED!");
 
-        if (currentSession == null || isUpdatingReady || isStartingGame)
+        if (currentSession == null || isUpdatingReady || isStartingGame || LobbyBank.IsPurchasing)
         {
             return;
         }
@@ -245,13 +278,16 @@ public class LobbyUIManager : MonoBehaviour
     }
     public async void OnLeaveClicked()
     {
+        if (LobbyBank.IsPurchasing)
+            return;
+
         Debug.Log("Leaving lobby...");
 
         try
         {
             await SessionManager.LeaveCurrentSessionAsync();
 
-            SceneManager.LoadScene("MenuTesting");
+            SceneTransitionManager.Instance.LoadScene(menuScene);
         }
         catch (Exception e)
         {
@@ -259,12 +295,14 @@ public class LobbyUIManager : MonoBehaviour
         }
     }
 
+
     private void RefreshPlayerList()
     {
         if (currentSession == null)
             return;
 
         UpdateLobbyMoneyUI();
+        SetupStartingItems(true);
 
         if (lobbyNameText != null)
         {
@@ -329,6 +367,7 @@ public class LobbyUIManager : MonoBehaviour
 
         Debug.Log("Lobby updated. Players: " + players.Count);
         UpdateStartGameButton();
+        RefreshMapUI();
     }
     private void OnSessionDeleted()
     {
@@ -338,8 +377,8 @@ public class LobbyUIManager : MonoBehaviour
         Debug.LogWarning("Host closed the lobby!");
     
         SessionManager.ClearCurrentSession();
-    
-        SceneManager.LoadScene("MenuTesting");
+
+        SceneTransitionManager.Instance.LoadScene(menuScene);
     }
 
 
@@ -348,12 +387,20 @@ public class LobbyUIManager : MonoBehaviour
         if (currentSession == null || !currentSession.IsHost)
             return;
 
-        if (isStartingGame || isUpdatingReady)
+        if (isStartingGame || isUpdatingReady || isSavingMap || LobbyBank.IsPurchasing)
             return;
 
         if (!AreAllPlayersReady())
         {
             Debug.LogWarning("Not everyone is ready!");
+            return;
+        }
+
+        MapData selectedMap = GetSelectedMap();
+
+        if (selectedMap == null || string.IsNullOrWhiteSpace(selectedMap.SceneName))
+        {
+            Debug.LogError("No valid map selected!");
             return;
         }
 
@@ -366,6 +413,11 @@ public class LobbyUIManager : MonoBehaviour
 
         try
         {
+            if (LoadingScreenManager.Instance == null)
+                throw new Exception("LoadingScreenManager not found!");
+
+            await LoadingScreenManager.Instance.ShowLoadingScreenAsync();
+
             await LobbyBank.SavePendingRewardAsync();
 
             var hostSession = currentSession.AsHost();
@@ -376,8 +428,9 @@ public class LobbyUIManager : MonoBehaviour
 
             Debug.Log("Session locked.");
 
-            await hostSession.Network
-                .StartRelayNetworkAsync(new RelayNetworkOptions());
+            await hostSession.Network.StartRelayNetworkAsync(new RelayNetworkOptions());
+
+            LoadingScreenManager.Instance.SubscribeToNetworkSceneEvents();
 
             Debug.Log("Relay network started!");
 
@@ -388,20 +441,21 @@ public class LobbyUIManager : MonoBehaviour
                 throw new Exception("Relay started, but NGO host is not running.");
             }
     
-            Debug.Log("NGO host is running. Loading GameTesting...");
-    
-            var status = networkManager.SceneManager.LoadScene("GameTesting", LoadSceneMode.Single);
-    
+            Debug.Log("NGO host is running. Loading " + selectedMap.SceneName + "...");
+
+            var status = networkManager.SceneManager.LoadScene(selectedMap.SceneName, LoadSceneMode.Single);
+
             if (status != Unity.Netcode.SceneEventProgressStatus.Started)
             {
-                throw new Exception(
-                    "Failed to start network scene loading: " + status
-                );
+                throw new Exception("Failed to start network scene loading: " + status);
             }
         }
         catch (Exception e)
         {
             Debug.LogError("Failed to start game: " + e);
+
+            if (LoadingScreenManager.Instance != null)
+                LoadingScreenManager.Instance.StartFade(null);
 
             try
             {
@@ -460,9 +514,6 @@ public class LobbyUIManager : MonoBehaviour
 
         UpdateStartingItemUI();
     }
-
-
-
     private void UpdateStartingItemUI()
     {
         if (selectableItems.Count == 0)
@@ -493,6 +544,194 @@ public class LobbyUIManager : MonoBehaviour
 
         UpdateStartingItemButtons();
     }
+    private int GetSelectedMapId()
+    {
+        if (currentSession == null)
+            return 0;
+
+        if (currentSession.Properties.TryGetValue(SessionManager.SelectedMapKey, out var property))
+        {
+            int.TryParse(property.Value, out int mapId);
+            return mapId;
+        }
+
+        return 0;
+    }
+
+
+    public async Task<bool> PurchaseEquipmentAsync(ItemData item)
+    {
+        if (!CanPurchaseEquipment)
+            return false;
+
+        if (item == null || itemDatabase.GetItem(item.ItemId) != item)
+            return false;
+
+        Task<bool> purchaseTask = LobbyBank.TryPurchaseItemAsync(item);
+
+        UpdateReadyButtonText();
+        UpdateStartGameButton();
+        UpdateMapButtons();
+
+        bool purchased = await purchaseTask;
+
+        if (this == null)
+            return purchased;
+
+        RefreshPlayerList();
+        UpdateReadyButtonText();
+        UpdateStartGameButton();
+        UpdateMapButtons();
+
+        return purchased;
+    }
+
+    public void OpenShop()
+    {
+        lobbyPanel.SetActive(false);
+        shopPanel.SetActive(true);
+    }
+    public void CloseShop()
+    {
+        if (LobbyBank.IsPurchasing)
+            return;
+
+        shopPanel.SetActive(false);
+        lobbyPanel.SetActive(true);
+    }
+
+    private MapData GetSelectedMap()
+    {
+        int mapId = GetSelectedMapId();
+
+        foreach (MapData map in availableMaps)
+        {
+            if (map != null && map.MapId == mapId)
+                return map;
+        }
+
+        return null;
+    }
+    private void SetupMaps()
+    {
+        if (availableMaps == null || availableMaps.Length == 0)
+        {
+            Debug.LogError("No maps assigned to LobbyUIManager!");
+            UpdateMapButtons();
+            return;
+        }
+
+        selectedMapIndex = 0;
+
+        int savedMapId = GetSelectedMapId();
+
+        for (int i = 0; i < availableMaps.Length; i++)
+        {
+            if (availableMaps[i] != null && availableMaps[i].MapId == savedMapId)
+            {
+                selectedMapIndex = i;
+                break;
+            }
+        }
+
+        RefreshMapUI();
+
+        if (currentSession.IsHost && GetSelectedMap() == null && availableMaps.Length > 0 && availableMaps[selectedMapIndex] != null)
+            _ = SaveSelectedMapAsync(availableMaps[selectedMapIndex].MapId);
+    }
+    private void RefreshMapUI()
+    {
+        MapData map = GetSelectedMap();
+
+        if (map == null)
+        {
+            selectedMapName.text = "No map selected";
+            selectedMapDescription.text = "";
+            selectedMapPreview.sprite = null;
+            selectedMapPreview.enabled = false;
+            selectedMapCounter.text = "0/0";
+        }
+        else
+        {
+            for (int i = 0; i < availableMaps.Length; i++)
+            {
+                if (availableMaps[i] == map)
+                {
+                    selectedMapIndex = i;
+                    break;
+                }
+            }
+
+            selectedMapName.text = map.MapName;
+            selectedMapDescription.text = map.Description;
+            selectedMapPreview.sprite = map.Preview;
+            selectedMapPreview.enabled = map.Preview != null;
+            selectedMapCounter.text = $"{selectedMapIndex + 1}/{availableMaps.Length}";
+        }
+
+        UpdateMapButtons();
+    }
+    private async Task SaveSelectedMapAsync(int mapId)
+    {
+        if (currentSession == null || !currentSession.IsHost || isSavingMap || LobbyBank.IsPurchasing)
+            return;
+
+        isSavingMap = true;
+        UpdateMapButtons();
+
+        try
+        {
+            var hostSession = currentSession.AsHost();
+
+            hostSession.SetProperty(SessionManager.SelectedMapKey, new SessionProperty(value: mapId.ToString(), visibility: VisibilityPropertyOptions.Member));
+
+            await hostSession.SavePropertiesAsync();
+
+            Debug.Log("Selected map saved: " + mapId);
+
+            RefreshMapUI();
+        }
+        catch (Exception e)
+        {
+            Debug.LogError("Failed to save selected map: " + e);
+        }
+        finally
+        {
+            isSavingMap = false;
+            RefreshMapUI();
+        }
+    }
+
+    public void SelectNextMap()
+    {
+        if (currentSession == null || !currentSession.IsHost || isSavingMap || isStartingGame || LobbyBank.IsPurchasing || IsAnyPlayerReady() || availableMaps.Length <= 1)
+            return;
+
+        selectedMapIndex = (selectedMapIndex + 1) % availableMaps.Length;
+
+        _ = SaveSelectedMapAsync(availableMaps[selectedMapIndex].MapId);
+    }
+    public void SelectPreviousMap()
+    {
+        if (currentSession == null || !currentSession.IsHost || isSavingMap || isStartingGame || LobbyBank.IsPurchasing || IsAnyPlayerReady() || availableMaps.Length <= 1)
+            return;
+
+        selectedMapIndex = (selectedMapIndex - 1 + availableMaps.Length) % availableMaps.Length;
+
+        _ = SaveSelectedMapAsync(availableMaps[selectedMapIndex].MapId);
+    }
+    public void MapSelector()
+    {
+        mapSelectorPanel.SetActive(true);
+        lobbyPanel.SetActive(false);
+    }
+    public void LeaveMapSelector()
+    {
+        lobbyPanel.SetActive(true);
+        mapSelectorPanel.SetActive(false);
+    }
+
+
     private void UpdateReadyButtonText()
     {
         string buttonText = isReady ? "Not Ready" : "Ready";
@@ -526,7 +765,7 @@ public class LobbyUIManager : MonoBehaviour
             buttonImage.color = color;
         }
 
-        button.interactable = !isUpdatingReady && !isStartingGame;
+        button.interactable = !isUpdatingReady && !isStartingGame && !LobbyBank.IsPurchasing;
     }
     private void UpdateStartingItemButtons()
     {
@@ -540,7 +779,7 @@ public class LobbyUIManager : MonoBehaviour
         if (startGameButton == null || currentSession == null)
             return;
 
-        bool canStart = currentSession.IsHost && AreAllPlayersReady() && !isStartingGame && !isUpdatingReady;
+        bool canStart = currentSession.IsHost && AreAllPlayersReady() && !isStartingGame && !isUpdatingReady && !isSavingMap && !LobbyBank.IsPurchasing;
 
         startGameButton.interactable = canStart;
 
@@ -552,5 +791,13 @@ public class LobbyUIManager : MonoBehaviour
             return;
 
         lobbyMoneyAmountText.text = $"Gold: {LobbyBank.Balance}";
+    }
+    private void UpdateMapButtons()
+    {
+        bool hasMultipleMaps = availableMaps != null && availableMaps.Length > 1;
+        bool canChangeMap = currentSession != null && currentSession.IsHost && !isSavingMap && !isStartingGame && !IsAnyPlayerReady() && hasMultipleMaps && !LobbyBank.IsPurchasing;
+
+        if (previousMapButton != null) previousMapButton.interactable = canChangeMap;
+        if (nextMapButton != null) nextMapButton.interactable = canChangeMap;
     }
 }

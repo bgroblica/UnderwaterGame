@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 4843127902925043068}
   - component: {fileID: 4142854432901636957}
   - component: {fileID: -5861146555855146723}
+  - component: {fileID: 6919819792445477432}
   m_Layer: 0
   m_Name: BigTreasure
   m_TagString: Untagged
@@ -246,11 +247,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HeavyDragItem
   ShowTopMostFoldoutHeaderGroup: 1
-  gravity: 0.25
-  gravityDrag: 0
-  speed: 3
-  offsetY: -2.5
+  gravity: 0.3
+  jointGravity: 0.2
+  ropeLength: 3.5
   interactionDistance: 3
+  maxDragDistance: 5
+  releaseDelay: 0.3
   defaultMaterial: {fileID: 2100000, guid: f7b0de1f9cbb4a54e8f504d8edab0de0, type: 2}
   interactMaterial: {fileID: 2100000, guid: 62637b7496ee77b4cbdda26dfc8cf11f, type: 2}
   isObjectiveTreasure: 1
@@ -318,3 +320,23 @@ MonoBehaviour:
   UseRigidBodyForMotion: 0
   AutoUpdateKinematicState: 1
   AutoSetKinematicOnDespawn: 1
+--- !u!232 &6919819792445477432
+DistanceJoint2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7806313273507705824}
+  m_Enabled: 1
+  serializedVersion: 4
+  m_EnableCollision: 0
+  m_ConnectedRigidBody: {fileID: 0}
+  m_BreakForce: Infinity
+  m_BreakTorque: Infinity
+  m_BreakAction: 3
+  m_AutoConfigureConnectedAnchor: 0
+  m_Anchor: {x: 0, y: 0}
+  m_ConnectedAnchor: {x: 0, y: 0}
+  m_AutoConfigureDistance: 1
+  m_Distance: 0.005
+  m_MaxDistanceOnly: 0
