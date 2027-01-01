@@ -18,6 +18,10 @@ public abstract class ItemData : ScriptableObject
     [SerializeField] private bool isUsable = true;
     [SerializeField] private float useCooldown = 1f;
 
+    [Header("Mobile Controls")]
+    [SerializeField] private Sprite useButtonSprite;
+    [SerializeField] private Sprite useButtonPressedSprite;
+
     [Header("Shop")]
     [SerializeField, Min(0)] private int price = 0;
 
@@ -30,6 +34,9 @@ public abstract class ItemData : ScriptableObject
     public Sprite Icon => icon;
     public GameObject WorldPrefab => worldPrefab;
     public int AnimationId => animationId;
+
+    public Sprite UseButtonSprite => useButtonSprite;
+    public Sprite UseButtonPressedSprite => useButtonPressedSprite;
 
     public bool IsUsable => isUsable;
     public float UseCooldown => useCooldown;

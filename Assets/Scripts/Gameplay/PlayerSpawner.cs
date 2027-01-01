@@ -63,7 +63,7 @@ public class PlayerSpawner : NetworkBehaviour
             if (movement == null)
                 return;
 
-            if (!movement.HasAppliedSpawn())
+            if (!movement.HasAppliedSpawn() || !movement.IsAtSpawnPosition())
                 return;
 
             PlayerEquipment equipment = client.PlayerObject.GetComponent<PlayerEquipment>();

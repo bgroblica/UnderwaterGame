@@ -81,6 +81,9 @@ public class LoadingScreenManager : MonoBehaviour
         if (sceneEvent.SceneEventType != SceneEventType.Load)
             return;
 
+        if (isLoading)
+            return;
+
         Debug.Log("Network scene loading started. Showing loading screen.");
 
         ShowLoadingScreen();

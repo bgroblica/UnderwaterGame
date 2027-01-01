@@ -13,6 +13,7 @@ public class MobileControls : MonoBehaviour
     [Header("Equipment UI")]
     [SerializeField] private GameObject useItemButton;
     [SerializeField] private Image useItemIcon;
+    [SerializeField] private Button useItemButtonComponent;
 
     [Header("Testing")]
     [SerializeField] private bool showInEditor = true;
@@ -46,19 +47,33 @@ public class MobileControls : MonoBehaviour
     {
         PlayerEquipment equipment = GetLocalEquipment();
 
-        bool showButton =
-            equipment != null &&
-            equipment.CanUseItem;
-
-        useItemButton.SetActive(showButton);
+        bool showButton = equipment != null && equipment.CanUseItem;
 
         if (!showButton)
+        {
+            HideUseItemButton();
             return;
+        }
 
-        Sprite itemIcon = equipment.CurrentItem.Icon;
+        ItemData item = equipment.CurrentItem;
 
-        useItemIcon.sprite = itemIcon;
-        useItemIcon.enabled = itemIcon != null;
+        Sprite normalSprite = item.UseButtonSprite;
+        Sprite pressedSprite = item.UseButtonPressedSprite != null ? item.UseButtonPressedSprite : normalSprite;
+
+        useItemIcon.sprite = normalSprite;
+        useItemIcon.overrideSprite = null;
+        useItemIcon.enabled = normalSprite != null;
+
+        SpriteState spriteState = useItemButtonComponent.spriteState;
+
+        spriteState.highlightedSprite = normalSprite;
+        spriteState.pressedSprite = pressedSprite;
+        spriteState.selectedSprite = normalSprite;
+        spriteState.disabledSprite = normalSprite;
+
+        useItemButtonComponent.spriteState = spriteState;
+
+        useItemButton.SetActive(normalSprite != null);
     }
 
     public void HideUseItemButton()
